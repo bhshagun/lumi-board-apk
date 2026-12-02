@@ -1,0 +1,3843 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Lumi — Student Daily Board</title>
+  <meta name="description" content="A sleek, Notion-inspired daily Kanban planner for student life." />
+  <meta name="theme-color" content="#07070C" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Lumi" />
+
+        
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MTIgNTEyIiB3aWR0aD0iNTEyIiBoZWlnaHQ9IjUxMiI+CiAgPGRlZnM+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9Imx1bWlHcmFkIiB4MT0iMCUiIHkxPSIwJSIgeDI9IjEwMCUiIHkyPSIxMDAlIj4KICAgICAgPHN0b3Agb2Zmc2V0PSIwJSIgc3RvcC1jb2xvcj0iI0M0QjVGRCIgLz4KICAgICAgPHN0b3Agb2Zmc2V0PSI1MCUiIHN0b3AtY29sb3I9IiNGOUE4RDQiIC8+CiAgICAgIDxzdG9wIG9mZnNldD0iMTAwJSIgc3RvcC1jb2xvcj0iIzg2RUZBQyIgLz4KICAgIDwvbGluZWFyR3JhZGllbnQ+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9ImdsYXNzQ2FyZCIgeDE9IjAlIiB5MT0iMCUiIHgyPSIwJSIgeTI9IjEwMCUiPgogICAgICA8c3RvcCBvZmZzZXQ9IjAlIiBzdG9wLWNvbG9yPSIjRkZGRkZGIiBzdG9wLW9wYWNpdHk9IjAuOTYiIC8+CiAgICAgIDxzdG9wIG9mZnNldD0iMTAwJSIgc3RvcC1jb2xvcj0iI0ZBRjVGRiIgc3RvcC1vcGFjaXR5PSIwLjkiIC8+CiAgICA8L2xpbmVhckdyYWRpZW50PgogICAgPGZpbHRlciBpZD0ic29mdFNoYWRvdyIgeD0iLTIwJSIgeT0iLTIwJSIgd2lkdGg9IjE0MCUiIGhlaWdodD0iMTQwJSI+CiAgICAgIDxmZURyb3BTaGFkb3cgZHg9IjAiIGR5PSIxNiIgc3RkRGV2aWF0aW9uPSIyMCIgZmxvb2QtY29sb3I9IiM0QzFEOTUiIGZsb29kLW9wYWNpdHk9IjAuMTgiIC8+CiAgICA8L2ZpbHRlcj4KICA8L2RlZnM+CgogIDwhLS0gU3F1aXJjbGUgQmFzZSAtLT4KICA8cmVjdCB4PSIyNCIgeT0iMjQiIHdpZHRoPSI0NjQiIGhlaWdodD0iNDY0IiByeD0iMTI0IiBmaWxsPSJ1cmwoI2x1bWlHcmFkKSIgLz4KICA8IS0tIFN1YnRsZSBpbm5lciBhdXJhIHJpbmcgLS0+CiAgPHJlY3QgeD0iMzQiIHk9IjM0IiB3aWR0aD0iNDQ0IiBoZWlnaHQ9IjQ0NCIgcng9IjExNCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjRkZGRkZGIiBzdHJva2Utb3BhY2l0eT0iMC40NSIgc3Ryb2tlLXdpZHRoPSI0IiAvPgoKICA8IS0tIEZsb2F0aW5nIE1pbmkgQm9hcmQgQ2FyZCAtLT4KICA8ZyBmaWx0ZXI9InVybCgjc29mdFNoYWRvdykiPgogICAgPHJlY3QgeD0iMTE2IiB5PSIxMzIiIHdpZHRoPSIyNjgiIGhlaWdodD0iMjU2IiByeD0iNTQiIGZpbGw9InVybCgjZ2xhc3NDYXJkKSIgLz4KICA8L2c+CgogIDwhLS0gQ3V0ZSBLYW5iYW4gTWluaSBCYXJzIGluc2lkZSBjYXJkIC0tPgogIDxyZWN0IHg9IjE1NiIgeT0iMTgyIiB3aWR0aD0iMTEyIiBoZWlnaHQ9IjI2IiByeD0iMTMiIGZpbGw9IiNEREQ2RkUiIC8+CiAgPHJlY3QgeD0iMTU2IiB5PSIyMjYiIHdpZHRoPSI4NCIgaGVpZ2h0PSIyMiIgcng9IjExIiBmaWxsPSIjRkJDRkU4IiAvPgoKICA8IS0tIEJvbGQgRnJpZW5kbHkgQ2hlY2ttYXJrIC8gU21pbGUgQ3VydmUgLS0+CiAgPHBhdGggZD0iTTE2NCAzMDIgTDIxMiAzNDQgTDMzNCAyMTgiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzFFMUIyRSIgc3Ryb2tlLXdpZHRoPSIzNCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiAvPgoKICA8IS0tIEdlbiBaIDQtUG9pbnQgU3BhcmtsZSBTdGFyIChUb3AgUmlnaHQpIC0tPgogIDxwYXRoIGQ9Ik0zODggODYgQzM5MiAxMjYgNDA2IDE0MCA0NDYgMTQ0IEM0MDYgMTQ4IDM5MiAxNjIgMzg4IDIwMiBDMzg0IDE2MiAzNzAgMTQ4IDMzMCAxNDQgQzM3MCAxNDAgMzg0IDEyNiAzODggODYgWiIKICAgICAgICBmaWxsPSIjRkZGRkZGIiBzdHJva2U9IiMxRTFCMkUiIHN0cm9rZS13aWR0aD0iMTAiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIC8+CgogIDwhLS0gVGlueSBBY2NlbnQgRG90IC0tPgogIDxjaXJjbGUgY3g9IjExNCIgY3k9IjExMCIgcj0iMTQiIGZpbGw9IiNGRkZGRkYiIGZpbGwtb3BhY2l0eT0iMC45IiAvPgo8L3N2Zz4K" />
+  <style>
+/* =========================================================
+   Lumi Studio — Sleek Gen Z Bento Kanban Board
+   ========================================================= */
+
+:root {
+  --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'SF Pro Rounded', 'Segoe UI', sans-serif;
+  --font-display: 'Space Grotesk', 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+
+  /* Light Mode Tokens (Airy Notion Paper) */
+  --bg-page: #F9F8F5;
+  --bg-surface: #FFFFFF;
+  --bg-column: rgba(240, 238, 234, 0.85);
+  --bg-column-today: rgba(243, 240, 255, 0.88);
+  --bg-glass: rgba(255, 255, 255, 0.78);
+  --bg-hover: #EFECE6;
+  --bg-input: #FFFFFF;
+  --border-soft: rgba(24, 24, 38, 0.08);
+  --border-strong: rgba(24, 24, 38, 0.15);
+
+  --text-main: #14131D;
+  --text-muted: #656178;
+  --text-faint: #9B96AE;
+
+  --accent: #7C3AED;
+  --accent-soft: #EDE9FE;
+  --accent-text: #5B21B6;
+  --accent-grad: linear-gradient(135deg, #8B5CF6 0%, #EC4899 55%, #10B981 100%);
+
+  /* Pastel Tag Colors (Light) */
+  --tag-study-bg: #EDE9FE;
+  --tag-study-fg: #5B21B6;
+  --tag-study-dot: #8B5CF6;
+  --tag-work-bg: #D1FAE5;
+  --tag-work-fg: #065F46;
+  --tag-work-dot: #10B981;
+  --tag-personal-bg: #FCE7F3;
+  --tag-personal-fg: #9D174D;
+  --tag-personal-dot: #EC4899;
+  --tag-other-bg: #FEF3C7;
+  --tag-other-fg: #92400E;
+  --tag-other-dot: #F59E0B;
+
+  --warn-bg: #FEF3C7;
+  --warn-border: #F59E0B;
+  --warn-fg: #B45309;
+  --over-bg: #FFE4E6;
+  --over-fg: #BE123C;
+  --star-color: #F59E0B;
+  --danger-bg: #FEE2E2;
+  --danger-fg: #B91C1C;
+
+  --shadow-card: 0 1px 2px rgba(20, 19, 29, 0.04), 0 6px 16px rgba(20, 19, 29, 0.04);
+  --shadow-hover: 0 10px 26px rgba(20, 19, 29, 0.09);
+  --shadow-drag: 0 24px 48px rgba(20, 19, 29, 0.18), 0 8px 20px rgba(124, 58, 237, 0.16);
+  --shadow-modal: 0 24px 60px rgba(20, 19, 29, 0.18);
+
+  --radius-sm: 9px;
+  --radius-md: 15px;
+  --radius-lg: 22px;
+  --radius-pill: 999px;
+}
+
+/* =========================================================
+   Dark Mode ("Obsidian Aurora Glass")
+   ========================================================= */
+html[data-theme='dark'] {
+  color-scheme: dark;
+  --bg-page: #07070C;
+  --bg-surface: #12121C;
+  --bg-column: rgba(18, 18, 28, 0.66);
+  --bg-column-today: rgba(26, 22, 44, 0.72);
+  --bg-glass: rgba(22, 22, 34, 0.75);
+  --bg-hover: rgba(255, 255, 255, 0.08);
+  --bg-input: rgba(255, 255, 255, 0.05);
+  --border-soft: rgba(255, 255, 255, 0.085);
+  --border-strong: rgba(255, 255, 255, 0.18);
+
+  --text-main: #F5F5FA;
+  --text-muted: #9895AD;
+  --text-faint: #5D5A72;
+
+  --accent: #A78BFA;
+  --accent-soft: rgba(167, 139, 250, 0.18);
+  --accent-text: #E9D5FF;
+
+  /* Neon-Pastel Tag Colors (Dark) */
+  --tag-study-bg: rgba(139, 92, 246, 0.16);
+  --tag-study-fg: #DDD6FE;
+  --tag-study-dot: #A78BFA;
+  --tag-work-bg: rgba(16, 185, 129, 0.15);
+  --tag-work-fg: #6EE7B7;
+  --tag-work-dot: #34D399;
+  --tag-personal-bg: rgba(236, 72, 153, 0.16);
+  --tag-personal-fg: #FBCFE8;
+  --tag-personal-dot: #F472B6;
+  --tag-other-bg: rgba(245, 158, 11, 0.15);
+  --tag-other-fg: #FDE68A;
+  --tag-other-dot: #FBBF24;
+
+  --warn-bg: rgba(245, 158, 11, 0.16);
+  --warn-border: rgba(251, 191, 36, 0.45);
+  --warn-fg: #FCD34D;
+  --over-bg: rgba(244, 63, 94, 0.2);
+  --over-fg: #FDA4AF;
+  --star-color: #FBBF24;
+  --danger-bg: rgba(244, 63, 94, 0.14);
+  --danger-fg: #FDA4AF;
+
+  --shadow-card: 0 4px 18px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.055);
+  --shadow-hover: 0 14px 34px rgba(0, 0, 0, 0.65), 0 0 0 1px rgba(196, 181, 253, 0.35), 0 0 24px rgba(139, 92, 246, 0.16);
+  --shadow-drag: 0 26px 56px rgba(0, 0, 0, 0.78), 0 0 0 1.5px rgba(196, 181, 253, 0.6), 0 0 32px rgba(236, 72, 153, 0.22);
+  --shadow-modal: 0 30px 80px rgba(0, 0, 0, 0.8), 0 0 0 1px rgba(255, 255, 255, 0.1);
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  min-height: 100%;
+  font-family: var(--font-sans);
+  background-color: var(--bg-page);
+  color: var(--text-main);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+button, input, textarea, select {
+  font-family: inherit;
+  color: inherit;
+}
+
+.hidden {
+  display: none !important;
+}
+
+/* =========================================================
+   Ambient Background Orbs
+   ========================================================= */
+.ambient-bg {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 0;
+}
+
+.aura-orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(95px);
+  opacity: 0.22;
+  transition: opacity 0.4s ease;
+}
+
+html[data-theme='dark'] .aura-orb {
+  opacity: 0.36;
+}
+
+.aura-1 {
+  width: 520px;
+  height: 420px;
+  top: -170px;
+  left: -80px;
+  background: radial-gradient(circle, #8B5CF6 0%, transparent 70%);
+}
+
+.aura-2 {
+  width: 480px;
+  height: 400px;
+  top: -150px;
+  right: -60px;
+  background: radial-gradient(circle, #EC4899 0%, transparent 70%);
+}
+
+.aura-3 {
+  width: 460px;
+  height: 360px;
+  bottom: -180px;
+  left: 38%;
+  background: radial-gradient(circle, #10B981 0%, transparent 70%);
+}
+
+.app-header, .toolbar, .mobile-tabs, .board-container {
+  position: relative;
+  z-index: 1;
+}
+
+/* =========================================================
+   Header
+   ========================================================= */
+.app-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 18px 28px 10px;
+  max-width: 1520px;
+  margin: 0 auto;
+  flex-wrap: wrap;
+}
+
+.brand-lockup {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.brand-logo {
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  box-shadow: 0 6px 18px rgba(139, 92, 246, 0.28);
+  transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.brand-lockup:hover .brand-logo {
+  transform: rotate(-5deg) scale(1.07);
+}
+
+.brand-title-row {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.brand-name {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.48rem;
+  font-weight: 700;
+  letter-spacing: -0.04em;
+  line-height: 1;
+}
+
+html[data-theme='dark'] .brand-name {
+  background: linear-gradient(135deg, #FFFFFF 0%, #E9D5FF 55%, #FBCFE8 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.brand-badge {
+  font-size: 0.65rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  padding: 2px 7px;
+  border-radius: var(--radius-pill);
+  background: var(--accent-soft);
+  color: var(--accent-text);
+  border: 1px solid rgba(167, 139, 250, 0.28);
+}
+
+.brand-date {
+  margin: 4px 0 0;
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  font-weight: 500;
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* Focus Timer Floating Pill */
+.focus-pill {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 10px 6px 13px;
+  background: var(--bg-glass);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(167, 139, 250, 0.5);
+  border-radius: var(--radius-pill);
+  box-shadow: 0 6px 24px rgba(139, 92, 246, 0.22);
+  animation: popIn 0.22s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.focus-pill-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #EC4899;
+  box-shadow: 0 0 10px #EC4899;
+  animation: pulseDot 1.4s infinite ease-in-out;
+}
+
+.focus-pill.paused .focus-pill-dot {
+  animation: none;
+  background: var(--text-faint);
+  box-shadow: none;
+}
+
+.focus-pill-time {
+  font-variant-numeric: tabular-nums;
+  font-weight: 800;
+  font-size: 0.9rem;
+  color: var(--accent-text);
+}
+
+.focus-pill-task {
+  max-width: 150px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-size: 0.82rem;
+  color: var(--text-muted);
+}
+
+.focus-pill-btn {
+  border: none;
+  background: var(--bg-hover);
+  color: var(--text-main);
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.78rem;
+  transition: transform 0.15s ease, background-color 0.15s ease;
+}
+
+.focus-pill-btn:hover {
+  transform: scale(1.1);
+}
+
+.focus-pill-done {
+  background: var(--tag-work-bg);
+  color: var(--tag-work-fg);
+  font-weight: 800;
+}
+
+/* =========================================================
+   Buttons & Action Dock
+   ========================================================= */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  border: 1px solid transparent;
+  border-radius: var(--radius-pill);
+  padding: 8px 15px;
+  font-size: 0.84rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.16s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease;
+  white-space: nowrap;
+}
+
+.btn:active {
+  transform: scale(0.96);
+}
+
+.btn-sm {
+  padding: 6px 12px;
+  font-size: 0.79rem;
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, #1E1B2E 0%, #312E4A 100%);
+  color: #FFFFFF;
+  box-shadow: 0 4px 14px rgba(20, 19, 29, 0.18);
+}
+
+html[data-theme='dark'] .btn-primary {
+  background: linear-gradient(135deg, #8B5CF6 0%, #EC4899 100%);
+  color: #FFFFFF;
+  border-color: rgba(255, 255, 255, 0.16);
+  box-shadow: 0 4px 20px rgba(139, 92, 246, 0.35), 0 0 18px rgba(236, 72, 153, 0.2);
+}
+
+.btn-primary:hover {
+  transform: translateY(-1px);
+  filter: brightness(1.06);
+}
+
+.btn-glass {
+  background: var(--bg-glass);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  color: var(--text-main);
+  border-color: var(--border-soft);
+}
+
+.btn-glass:hover {
+  background: var(--bg-hover);
+  border-color: var(--border-strong);
+}
+
+.btn-install {
+  color: var(--accent-text);
+  background: var(--accent-soft);
+  border-color: rgba(167, 139, 250, 0.25);
+}
+
+.btn-danger-soft {
+  background: var(--danger-bg);
+  color: var(--danger-fg);
+}
+
+.btn-icon {
+  width: 38px;
+  height: 38px;
+  padding: 0;
+  background: var(--bg-glass);
+  backdrop-filter: blur(12px);
+  border-color: var(--border-soft);
+  border-radius: 50%;
+  font-size: 1rem;
+}
+
+.btn-icon:hover {
+  background: var(--bg-hover);
+  border-color: var(--border-strong);
+  transform: rotate(12deg);
+}
+
+.kbd-hint {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.68rem;
+  font-weight: 700;
+  padding: 1px 6px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.2);
+  color: inherit;
+  border: 1px solid rgba(255, 255, 255, 0.24);
+}
+
+/* Unified Toolbar Action Dock */
+.action-dock {
+  display: inline-flex;
+  align-items: center;
+  background: var(--bg-glass);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-pill);
+  padding: 3px;
+}
+
+.dock-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  border: none;
+  background: transparent;
+  color: var(--text-muted);
+  font-size: 0.78rem;
+  font-weight: 600;
+  padding: 6px 11px;
+  border-radius: var(--radius-pill);
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.dock-btn:hover {
+  background: var(--bg-hover);
+  color: var(--text-main);
+}
+
+.dock-sep {
+  width: 1px;
+  height: 16px;
+  background: var(--border-soft);
+}
+
+/* =========================================================
+   Toolbar
+   ========================================================= */
+.toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 8px 28px 16px;
+  max-width: 1520px;
+  margin: 0 auto;
+  flex-wrap: wrap;
+}
+
+.toolbar-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  flex: 1;
+  min-width: 240px;
+}
+
+.toolbar-right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.search-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: 220px;
+  max-width: 100%;
+}
+
+.search-icon {
+  position: absolute;
+  left: 13px;
+  color: var(--text-faint);
+  pointer-events: none;
+}
+
+.search-input {
+  width: 100%;
+  padding: 8px 30px 8px 36px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border-soft);
+  background: var(--bg-glass);
+  backdrop-filter: blur(12px);
+  font-size: 0.83rem;
+  outline: none;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.search-input:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-soft);
+}
+
+.search-input::-webkit-search-cancel-button {
+  -webkit-appearance: none;
+}
+
+.search-kbd {
+  position: absolute;
+  right: 10px;
+  font-size: 0.68rem;
+  font-weight: 700;
+  color: var(--text-faint);
+  border: 1px solid var(--border-soft);
+  padding: 1px 6px;
+  border-radius: 999px;
+  pointer-events: none;
+}
+
+.search-clear {
+  position: absolute;
+  right: 8px;
+  border: none;
+  background: var(--bg-hover);
+  color: var(--text-muted);
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  cursor: pointer;
+  font-size: 0.7rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.tag-filters {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.filter-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border: 1px solid var(--border-soft);
+  background: var(--bg-glass);
+  backdrop-filter: blur(10px);
+  color: var(--text-muted);
+  padding: 6px 12px;
+  border-radius: var(--radius-pill);
+  font-size: 0.79rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.16s ease;
+}
+
+.filter-pill:hover {
+  background: var(--bg-hover);
+  color: var(--text-main);
+}
+
+.filter-pill.active {
+  background: var(--text-main);
+  color: var(--bg-page);
+  border-color: transparent;
+}
+
+html[data-theme='dark'] .filter-pill.active {
+  background: rgba(167, 139, 250, 0.22);
+  color: #F3E8FF;
+  border-color: rgba(196, 181, 253, 0.5);
+  box-shadow: 0 0 18px rgba(139, 92, 246, 0.22);
+}
+
+.tag-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  display: inline-block;
+}
+
+.tag-study .tag-dot { background: var(--tag-study-dot); }
+.tag-work .tag-dot { background: var(--tag-work-dot); }
+.tag-personal .tag-dot { background: var(--tag-personal-dot); }
+.tag-other .tag-dot { background: var(--tag-other-dot); }
+
+.filter-pill.tag-study.active {
+  background: var(--tag-study-bg);
+  color: var(--tag-study-fg);
+  border-color: var(--tag-study-dot);
+}
+.filter-pill.tag-work.active {
+  background: var(--tag-work-bg);
+  color: var(--tag-work-fg);
+  border-color: var(--tag-work-dot);
+}
+.filter-pill.tag-personal.active {
+  background: var(--tag-personal-bg);
+  color: var(--tag-personal-fg);
+  border-color: var(--tag-personal-dot);
+}
+.filter-pill.tag-other.active {
+  background: var(--tag-other-bg);
+  color: var(--tag-other-fg);
+  border-color: var(--tag-other-dot);
+}
+.filter-pill.filter-star.active {
+  background: var(--warn-bg);
+  color: var(--warn-fg);
+  border-color: var(--star-color);
+}
+
+.mini-badge {
+  background: var(--accent-soft);
+  color: var(--accent-text);
+  font-size: 0.7rem;
+  padding: 1px 6px;
+  border-radius: var(--radius-pill);
+  font-weight: 700;
+}
+
+/* =========================================================
+   Column Indicator Dots & Mobile Tabs
+   ========================================================= */
+.col-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  display: inline-block;
+  flex-shrink: 0;
+}
+
+.dot-later { background: #60A5FA; box-shadow: 0 0 10px rgba(96, 165, 250, 0.65); }
+.dot-week  { background: #34D399; box-shadow: 0 0 10px rgba(52, 211, 153, 0.65); }
+.dot-today { background: #C084FC; box-shadow: 0 0 12px rgba(192, 132, 252, 0.85); }
+.dot-done  { background: #10B981; box-shadow: 0 0 10px rgba(16, 185, 129, 0.65); }
+
+.mobile-tabs {
+  display: none;
+  gap: 6px;
+  padding: 0 16px 12px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.mobile-tabs::-webkit-scrollbar { display: none; }
+
+.mobile-tab {
+  flex: 1 0 auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 8px 13px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border-soft);
+  background: var(--bg-glass);
+  backdrop-filter: blur(10px);
+  color: var(--text-muted);
+  font-size: 0.81rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.16s ease;
+}
+
+.mobile-tab.active {
+  background: var(--text-main);
+  color: var(--bg-page);
+  border-color: transparent;
+}
+
+html[data-theme='dark'] .mobile-tab.active {
+  background: rgba(167, 139, 250, 0.24);
+  color: #F3E8FF;
+  border-color: rgba(196, 181, 253, 0.5);
+  box-shadow: 0 0 16px rgba(139, 92, 246, 0.22);
+}
+
+.mobile-tab.drag-over {
+  transform: scale(1.06);
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  color: var(--accent-text);
+}
+
+.tab-count {
+  font-size: 0.72rem;
+  padding: 1px 6px;
+  border-radius: var(--radius-pill);
+  background: rgba(128, 128, 128, 0.18);
+}
+
+/* =========================================================
+   Kanban Board Grid & Glass Columns
+   ========================================================= */
+.board-container {
+  max-width: 1520px;
+  margin: 0 auto;
+  padding: 2px 28px 44px;
+}
+
+.board-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+  align-items: start;
+}
+
+.column {
+  background: var(--bg-column);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-lg);
+  padding: 15px 12px 12px;
+  min-height: 500px;
+  display: flex;
+  flex-direction: column;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  transition: border-color 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.column-today {
+  background: var(--bg-column-today);
+  border-color: rgba(167, 139, 250, 0.28);
+  box-shadow: inset 0 1px 0 rgba(196, 181, 253, 0.18), 0 8px 32px rgba(124, 58, 237, 0.08);
+}
+
+.column.drag-over {
+  border-color: var(--accent);
+  box-shadow: inset 0 0 0 2px var(--accent-soft);
+}
+
+.column-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 2px 6px 14px;
+}
+
+.column-title-group {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+
+.column-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.column-count {
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: var(--text-muted);
+  background: var(--bg-surface);
+  border: 1px solid var(--border-soft);
+  padding: 2px 9px;
+  border-radius: var(--radius-pill);
+}
+
+html[data-theme='dark'] .column-count {
+  background: rgba(255, 255, 255, 0.06);
+  color: #D8D4EB;
+}
+
+.column-body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-height: 120px;
+  padding-bottom: 6px;
+}
+
+.column-add-btn {
+  margin-top: 8px;
+  width: 100%;
+  padding: 9px 12px;
+  border: 1px dashed var(--border-soft);
+  border-radius: var(--radius-md);
+  background: transparent;
+  color: var(--text-muted);
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+  text-align: left;
+  transition: all 0.16s ease;
+}
+
+.column-add-btn:hover {
+  background: var(--bg-hover);
+  color: var(--text-main);
+  border-color: var(--border-strong);
+  border-style: solid;
+}
+
+.empty-state {
+  margin: auto 0;
+  padding: 40px 16px;
+  text-align: center;
+  color: var(--text-faint);
+  font-size: 0.84rem;
+  font-weight: 600;
+  line-height: 1.55;
+  border: 1px dashed var(--border-soft);
+  border-radius: var(--radius-md);
+  user-select: none;
+}
+
+.empty-state-emoji {
+  display: block;
+  font-size: 1.55rem;
+  margin-bottom: 6px;
+  opacity: 0.9;
+}
+
+/* =========================================================
+   Task Card (Bento Glass)
+   ========================================================= */
+.task-card {
+  position: relative;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-md);
+  padding: 13px 13px 12px;
+  box-shadow: var(--shadow-card);
+  cursor: pointer;
+  user-select: none;
+  touch-action: pan-y;
+  transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s ease, border-color 0.2s ease, opacity 0.18s ease;
+  animation: cardIn 0.2s ease;
+}
+
+html[data-theme='dark'] .task-card {
+  background: linear-gradient(165deg, rgba(28, 28, 44, 0.94) 0%, rgba(18, 18, 29, 0.96) 100%);
+}
+
+.task-card:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-hover);
+  border-color: var(--border-strong);
+}
+
+.task-card.is-important {
+  border-left: 3px solid var(--star-color);
+}
+
+html[data-theme='dark'] .task-card.is-important {
+  background: linear-gradient(135deg, rgba(251, 191, 36, 0.085) 0%, rgba(20, 20, 32, 0.97) 55%);
+}
+
+.task-card.is-done {
+  opacity: 0.65;
+}
+
+.task-card.is-done .card-title {
+  text-decoration: line-through;
+  color: var(--text-muted);
+}
+
+.task-card.is-dragging-source {
+  opacity: 0.2;
+  transform: scale(0.97);
+}
+
+.task-card.drag-clone {
+  position: fixed;
+  z-index: 9999;
+  pointer-events: none;
+  margin: 0;
+  transform: rotate(1.8deg) scale(1.03);
+  box-shadow: var(--shadow-drag);
+  border-color: var(--accent);
+  opacity: 0.98;
+  transition: none;
+}
+
+.drop-placeholder {
+  border: 2px dashed var(--accent);
+  background: var(--accent-soft);
+  border-radius: var(--radius-md);
+  opacity: 0.6;
+  transition: height 0.12s ease;
+}
+
+.card-top {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.card-check {
+  flex-shrink: 0;
+  width: 20px;
+  height: 20px;
+  margin-top: 1px;
+  border-radius: 7px;
+  border: 1.8px solid var(--border-strong);
+  background: transparent;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: transparent;
+  font-size: 0.72rem;
+  font-weight: 800;
+  transition: all 0.18s cubic-bezier(0.34, 1.56, 0.64, 1);
+  padding: 0;
+}
+
+.card-check:hover {
+  border-color: var(--accent);
+  transform: scale(1.1);
+}
+
+.task-card.is-done .card-check {
+  background: linear-gradient(135deg, #34D399 0%, #10B981 100%);
+  border-color: transparent;
+  color: #FFFFFF;
+  box-shadow: 0 0 12px rgba(52, 211, 153, 0.45);
+}
+
+.card-title {
+  flex: 1;
+  margin: 0;
+  font-size: 0.9rem;
+  font-weight: 600;
+  line-height: 1.4;
+  word-break: break-word;
+}
+
+.card-actions-right {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  flex-shrink: 0;
+}
+
+.card-star-btn {
+  border: none;
+  background: transparent;
+  color: var(--text-faint);
+  cursor: pointer;
+  font-size: 1rem;
+  line-height: 1;
+  padding: 2px 4px;
+  border-radius: 6px;
+  transition: transform 0.18s cubic-bezier(0.34, 1.56, 0.64, 1), color 0.15s ease;
+}
+
+.card-star-btn:hover {
+  transform: scale(1.2);
+  color: var(--star-color);
+}
+
+.card-star-btn.active {
+  color: var(--star-color);
+  text-shadow: 0 0 12px rgba(251, 191, 36, 0.55);
+}
+
+.card-grip {
+  border: none;
+  background: transparent;
+  color: var(--text-faint);
+  cursor: grab;
+  padding: 2px 3px;
+  font-size: 0.85rem;
+  line-height: 1;
+  touch-action: none;
+  opacity: 0.45;
+  transition: opacity 0.15s ease;
+}
+
+.task-card:hover .card-grip,
+.card-grip:active {
+  opacity: 1;
+}
+
+.card-notes-preview {
+  margin: 6px 0 0 30px;
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  line-height: 1.38;
+}
+
+.card-meta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 10px 0 0 30px;
+}
+
+.tag-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 2px 9px;
+  border-radius: var(--radius-pill);
+  font-size: 0.71rem;
+  font-weight: 700;
+  border: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.tag-badge::before {
+  content: '';
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+  opacity: 0.9;
+}
+
+.tag-study { background: var(--tag-study-bg); color: var(--tag-study-fg); }
+.tag-work { background: var(--tag-work-bg); color: var(--tag-work-fg); }
+.tag-personal { background: var(--tag-personal-bg); color: var(--tag-personal-fg); }
+.tag-other { background: var(--tag-other-bg); color: var(--tag-other-fg); }
+
+.due-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 8px;
+  border-radius: var(--radius-pill);
+  font-size: 0.7rem;
+  font-weight: 600;
+  background: var(--bg-hover);
+  color: var(--text-muted);
+}
+
+.due-badge.is-today {
+  background: var(--accent-soft);
+  color: var(--accent-text);
+}
+
+.due-badge.is-overdue {
+  background: var(--over-bg);
+  color: var(--over-fg);
+}
+
+.note-dot {
+  font-size: 0.72rem;
+  color: var(--text-faint);
+}
+
+/* Focus Timer Row inside Today Cards */
+.card-focus-row {
+  margin: 10px 0 0 30px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.card-focus-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 11px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border-soft);
+  background: var(--bg-input);
+  color: var(--text-muted);
+  font-size: 0.72rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.16s ease;
+}
+
+.card-focus-btn:hover {
+  background: var(--accent-soft);
+  color: var(--accent-text);
+  border-color: rgba(167, 139, 250, 0.35);
+}
+
+.card-focus-btn.is-active {
+  background: linear-gradient(135deg, #8B5CF6 0%, #EC4899 100%);
+  color: #FFFFFF;
+  border-color: transparent;
+  box-shadow: 0 3px 12px rgba(139, 92, 246, 0.35);
+}
+
+/* =========================================================
+   Quick-Add Modal (Press N)
+   ========================================================= */
+.quick-add-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(7, 7, 12, 0.55);
+  backdrop-filter: blur(8px);
+  z-index: 900;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 13vh 16px 20px;
+  animation: fadeIn 0.14s ease;
+}
+
+.quick-add-modal {
+  width: 100%;
+  max-width: 560px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-modal);
+  padding: 16px 18px;
+  animation: slideDown 0.18s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.quick-add-top {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.quick-add-spark {
+  font-size: 1.2rem;
+  background: var(--accent-grad);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.quick-add-input {
+  flex: 1;
+  border: none;
+  background: transparent;
+  font-size: 1.05rem;
+  font-weight: 600;
+  outline: none;
+  padding: 6px 0;
+}
+
+.quick-add-input::placeholder {
+  color: var(--text-faint);
+}
+
+.quick-add-star {
+  border: none;
+  background: transparent;
+  font-size: 1.25rem;
+  color: var(--text-faint);
+  cursor: pointer;
+  padding: 4px 6px;
+  border-radius: 8px;
+}
+
+.quick-add-star.active {
+  color: var(--star-color);
+}
+
+.quick-add-options {
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px solid var(--border-soft);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.quick-add-group {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.qa-chip {
+  border: 1px solid transparent;
+  border-radius: var(--radius-pill);
+  padding: 4px 11px;
+  font-size: 0.76rem;
+  font-weight: 700;
+  cursor: pointer;
+  opacity: 0.65;
+  transition: all 0.15s ease;
+}
+
+.qa-chip:hover,
+.qa-chip.active {
+  opacity: 1;
+  border-color: currentColor;
+}
+
+.quick-add-right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.qa-select {
+  border: 1px solid var(--border-soft);
+  background: var(--bg-input);
+  border-radius: var(--radius-pill);
+  padding: 5px 11px;
+  font-size: 0.79rem;
+  font-weight: 600;
+  outline: none;
+}
+
+/* =========================================================
+   Notion-Style Side Panel Drawer
+   ========================================================= */
+.drawer-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(7, 7, 12, 0.5);
+  backdrop-filter: blur(5px);
+  z-index: 950;
+  animation: fadeIn 0.18s ease;
+}
+
+.side-drawer {
+  position: fixed;
+  top: 12px;
+  right: 12px;
+  bottom: 12px;
+  width: calc(100% - 24px);
+  max-width: 470px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-modal);
+  z-index: 960;
+  display: flex;
+  flex-direction: column;
+  transform: translateX(calc(100% + 28px));
+  transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.side-drawer.open {
+  transform: translateX(0);
+}
+
+.drawer-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 18px;
+  border-bottom: 1px solid var(--border-soft);
+}
+
+.drawer-header-right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.drawer-star-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border: 1px solid var(--border-soft);
+  background: var(--bg-input);
+  border-radius: var(--radius-pill);
+  padding: 5px 12px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.drawer-star-btn.active {
+  background: var(--warn-bg);
+  color: var(--warn-fg);
+  border-color: var(--star-color);
+}
+
+.drawer-close-btn {
+  border: none;
+  background: var(--bg-hover);
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  cursor: pointer;
+  font-size: 0.9rem;
+}
+
+.drawer-body {
+  flex: 1;
+  overflow-y: auto;
+  padding: 22px 24px;
+}
+
+.drawer-title-input {
+  width: 100%;
+  border: none;
+  background: transparent;
+  font-family: var(--font-display);
+  font-size: 1.45rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.25;
+  resize: none;
+  outline: none;
+  margin-bottom: 18px;
+}
+
+.drawer-props {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.prop-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.prop-label {
+  width: 82px;
+  flex-shrink: 0;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  padding-top: 6px;
+}
+
+.prop-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  flex: 1;
+}
+
+.prop-pill {
+  border: 1px solid var(--border-soft);
+  background: var(--bg-input);
+  border-radius: var(--radius-pill);
+  padding: 5px 12px;
+  font-size: 0.79rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.prop-pill.active {
+  background: var(--text-main);
+  color: var(--bg-page);
+  border-color: transparent;
+}
+
+html[data-theme='dark'] .prop-pill.active {
+  background: rgba(167, 139, 250, 0.24);
+  color: #F3E8FF;
+  border-color: rgba(196, 181, 253, 0.5);
+}
+
+.prop-pill.tag-study.active {
+  background: var(--tag-study-bg);
+  color: var(--tag-study-fg);
+  border-color: var(--tag-study-dot);
+}
+.prop-pill.tag-work.active {
+  background: var(--tag-work-bg);
+  color: var(--tag-work-fg);
+  border-color: var(--tag-work-dot);
+}
+.prop-pill.tag-personal.active {
+  background: var(--tag-personal-bg);
+  color: var(--tag-personal-fg);
+  border-color: var(--tag-personal-dot);
+}
+.prop-pill.tag-other.active {
+  background: var(--tag-other-bg);
+  color: var(--tag-other-fg);
+  border-color: var(--tag-other-dot);
+}
+
+.prop-date-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  flex: 1;
+}
+
+.drawer-date-input {
+  border: 1px solid var(--border-soft);
+  background: var(--bg-input);
+  border-radius: var(--radius-sm);
+  padding: 6px 10px;
+  font-size: 0.83rem;
+  outline: none;
+  max-width: 190px;
+}
+
+.date-quick-btns {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.date-chip {
+  border: 1px solid var(--border-soft);
+  background: transparent;
+  border-radius: var(--radius-pill);
+  padding: 3px 10px;
+  font-size: 0.73rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  cursor: pointer;
+}
+
+.date-chip:hover {
+  background: var(--bg-hover);
+  color: var(--text-main);
+}
+
+.drawer-divider {
+  height: 1px;
+  background: var(--border-soft);
+  margin: 22px 0 18px;
+}
+
+.drawer-notes-label {
+  display: block;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--text-muted);
+  margin-bottom: 8px;
+}
+
+.drawer-notes-input {
+  width: 100%;
+  min-height: 185px;
+  border: 1px solid var(--border-soft);
+  background: var(--bg-input);
+  border-radius: var(--radius-md);
+  padding: 12px 14px;
+  font-size: 0.88rem;
+  line-height: 1.55;
+  resize: vertical;
+  outline: none;
+}
+
+.drawer-notes-input:focus {
+  border-color: var(--accent);
+}
+
+.drawer-footer {
+  padding: 12px 22px;
+  border-top: 1px solid var(--border-soft);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.drawer-saved-hint {
+  font-size: 0.77rem;
+  color: var(--text-faint);
+  font-weight: 600;
+}
+
+/* =========================================================
+   Modals, Confetti & Toasts
+   ========================================================= */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(7, 7, 12, 0.6);
+  backdrop-filter: blur(8px);
+  z-index: 980;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.info-modal {
+  width: 100%;
+  max-width: 410px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-lg);
+  padding: 22px;
+  box-shadow: var(--shadow-modal);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.info-modal-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.info-modal-head h3 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.12rem;
+  font-weight: 700;
+}
+
+.info-modal-desc {
+  margin: 0;
+  font-size: 0.86rem;
+  color: var(--text-muted);
+  line-height: 1.5;
+}
+
+.install-steps {
+  margin: 0;
+  padding-left: 20px;
+  font-size: 0.85rem;
+  line-height: 1.6;
+  color: var(--text-main);
+}
+
+.btn-sync { gap: 7px; }
+
+.sync-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--text-faint);
+  display: inline-block;
+  flex-shrink: 0;
+}
+
+.btn-sync.is-synced .sync-dot {
+  background: #10B981;
+  box-shadow: 0 0 8px #10B981;
+}
+
+.btn-sync.is-syncing .sync-dot {
+  background: #F59E0B;
+  animation: pulseDot 1s infinite ease-in-out;
+}
+
+.btn-sync.is-error .sync-dot {
+  background: #EF4444;
+}
+
+.sync-modal { max-width: 430px; }
+.sync-modal-icon { font-size: 1.7rem; line-height: 1; }
+.sync-modal-sub { margin: 2px 0 0; font-size: 0.77rem; font-weight: 600; color: var(--text-muted); }
+.sync-panel { display: flex; flex-direction: column; gap: 12px; }
+.sync-full-btn { width: 100%; padding: 11px 14px; }
+
+.sync-or {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--text-faint);
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+.sync-or::before, .sync-or::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--border-soft);
+}
+
+.sync-join-row { display: flex; gap: 8px; }
+.sync-code-input {
+  flex: 1;
+  border: 1px solid var(--border-strong);
+  background: var(--bg-input);
+  border-radius: var(--radius-pill);
+  padding: 9px 14px;
+  font-size: 0.9rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  outline: none;
+}
+.sync-code-input:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-soft);
+}
+
+.sync-code-box {
+  background: var(--bg-input);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-md);
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.sync-code-label { font-size: 0.68rem; font-weight: 800; letter-spacing: 0.08em; color: var(--text-faint); }
+.sync-code-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.sync-code-value { font-size: 1.25rem; font-weight: 800; letter-spacing: 0.06em; color: var(--accent-text); }
+.sync-code-hint { margin: 0; font-size: 0.78rem; color: var(--text-muted); line-height: 1.4; }
+.sync-connected-actions { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+
+.confetti-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 1100;
+}
+
+.toast-container {
+  position: fixed;
+  bottom: 22px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 1200;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  align-items: center;
+  pointer-events: none;
+}
+
+.toast {
+  pointer-events: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background: var(--text-main);
+  color: var(--bg-page);
+  padding: 10px 17px;
+  border-radius: var(--radius-pill);
+  font-size: 0.84rem;
+  font-weight: 600;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.25);
+  animation: toastUp 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+html[data-theme='dark'] .toast {
+  background: #1B1A2B;
+  color: #F5F5FA;
+  border: 1px solid rgba(196, 181, 253, 0.38);
+}
+
+.toast-undo {
+  border: none;
+  background: var(--accent);
+  color: #FFFFFF;
+  padding: 4px 10px;
+  border-radius: var(--radius-pill);
+  font-size: 0.77rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+/* =========================================================
+   Animations
+   ========================================================= */
+@keyframes cardIn {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes popIn {
+  from { opacity: 0; transform: scale(0.94); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes slideDown {
+  from { opacity: 0; transform: translateY(-12px) scale(0.98); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes toastUp {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes pulseDot {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(1.4); opacity: 0.55; }
+}
+
+/* =========================================================
+   Responsive (Phone & Tablet)
+   ========================================================= */
+@media (max-width: 1060px) {
+  .board-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .column {
+    min-height: 360px;
+  }
+}
+
+@media (max-width: 720px) {
+  .app-header {
+    padding: 12px 16px 8px;
+  }
+  .toolbar {
+    padding: 4px 16px 12px;
+  }
+  .search-wrap {
+    width: 100%;
+  }
+  .kbd-hint, .search-kbd {
+    display: none;
+  }
+  .mobile-tabs {
+    display: flex;
+  }
+  .board-container {
+    padding: 2px 16px 76px;
+  }
+  .board-grid {
+    display: block;
+  }
+  .column {
+    display: none;
+    min-height: 60vh;
+  }
+  .column.mobile-active {
+    display: flex;
+  }
+  .side-drawer {
+    top: 0;
+    right: 0;
+    bottom: 0;
+    width: 100%;
+    max-width: 100%;
+    border-radius: 0;
+    transform: translateX(102%);
+  }
+  .focus-pill {
+    order: 3;
+    width: 100%;
+    justify-content: space-between;
+  }
+  .focus-pill-task {
+    max-width: none;
+    flex: 1;
+  }
+}
+
+/* =========================================================
+   Print for Wall (1 Landscape Page, Clean Light Mode)
+   ========================================================= */
+.print-header {
+  display: none;
+}
+
+@media print {
+  @page {
+    size: landscape;
+    margin: 9mm;
+  }
+
+  html, body {
+    background: #FFFFFF !important;
+    color: #111111 !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  .print-header {
+    display: flex !important;
+    align-items: center;
+    justify-content: space-between;
+    padding-bottom: 8px;
+    margin-bottom: 10px;
+    border-bottom: 1.5px solid #E5E7EB;
+  }
+
+  .print-brand {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-family: var(--font-display);
+    font-size: 15pt;
+    font-weight: 800;
+  }
+
+  .print-meta {
+    font-size: 9.5pt;
+    color: #555555;
+    font-weight: 600;
+  }
+
+  .board-container {
+    padding: 0 !important;
+    max-width: none !important;
+  }
+
+  .board-grid {
+    display: grid !important;
+    grid-template-columns: repeat(4, 1fr) !important;
+    gap: 10px !important;
+  }
+
+  .column {
+    display: flex !important;
+    min-height: 0 !important;
+    background: #F8F8F7 !important;
+    border: 1px solid #E2E0DC !important;
+    border-radius: 10px !important;
+    padding: 8px !important;
+    box-shadow: none !important;
+    break-inside: avoid;
+  }
+
+  .column-title {
+    font-size: 10.5pt !important;
+  }
+
+  .column-count {
+    font-size: 8.5pt !important;
+    background: #FFFFFF !important;
+    border-color: #D4D4D8 !important;
+    color: #333333 !important;
+  }
+
+  .task-card {
+    background: #FFFFFF !important;
+    border: 1px solid #E5E7EB !important;
+    box-shadow: none !important;
+    padding: 7px 8px !important;
+    border-radius: 8px !important;
+    break-inside: avoid;
+  }
+
+  .card-title {
+    font-size: 9pt !important;
+    color: #111111 !important;
+  }
+
+  .card-notes-preview {
+    font-size: 7.5pt !important;
+    margin-left: 22px !important;
+  }
+
+  .card-meta {
+    margin-left: 22px !important;
+    margin-top: 5px !important;
+  }
+
+  .card-check {
+    width: 14px !important;
+    height: 14px !important;
+    border-color: #71717A !important;
+  }
+
+  .card-grip, .card-focus-row {
+    display: none !important;
+  }
+
+  .tag-study { background: #EDE9FE !important; color: #5B21B6 !important; }
+  .tag-work { background: #D1FAE5 !important; color: #065F46 !important; }
+  .tag-personal { background: #FCE7F3 !important; color: #9D174D !important; }
+  .tag-other { background: #FEF3C7 !important; color: #92400E !important; }
+}
+
+  </style>
+</head>
+<body>
+  <!-- Ambient Aura Glow Background -->
+  <div class="ambient-bg no-print" aria-hidden="true">
+    <div class="aura-orb aura-1"></div>
+    <div class="aura-orb aura-2"></div>
+    <div class="aura-orb aura-3"></div>
+  </div>
+
+  <!-- Print-Only Header (visible only when printing for wall) -->
+  <div class="print-header" aria-hidden="true">
+    <div class="print-brand">
+      <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MTIgNTEyIiB3aWR0aD0iNTEyIiBoZWlnaHQ9IjUxMiI+CiAgPGRlZnM+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9Imx1bWlHcmFkIiB4MT0iMCUiIHkxPSIwJSIgeDI9IjEwMCUiIHkyPSIxMDAlIj4KICAgICAgPHN0b3Agb2Zmc2V0PSIwJSIgc3RvcC1jb2xvcj0iI0M0QjVGRCIgLz4KICAgICAgPHN0b3Agb2Zmc2V0PSI1MCUiIHN0b3AtY29sb3I9IiNGOUE4RDQiIC8+CiAgICAgIDxzdG9wIG9mZnNldD0iMTAwJSIgc3RvcC1jb2xvcj0iIzg2RUZBQyIgLz4KICAgIDwvbGluZWFyR3JhZGllbnQ+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9ImdsYXNzQ2FyZCIgeDE9IjAlIiB5MT0iMCUiIHgyPSIwJSIgeTI9IjEwMCUiPgogICAgICA8c3RvcCBvZmZzZXQ9IjAlIiBzdG9wLWNvbG9yPSIjRkZGRkZGIiBzdG9wLW9wYWNpdHk9IjAuOTYiIC8+CiAgICAgIDxzdG9wIG9mZnNldD0iMTAwJSIgc3RvcC1jb2xvcj0iI0ZBRjVGRiIgc3RvcC1vcGFjaXR5PSIwLjkiIC8+CiAgICA8L2xpbmVhckdyYWRpZW50PgogICAgPGZpbHRlciBpZD0ic29mdFNoYWRvdyIgeD0iLTIwJSIgeT0iLTIwJSIgd2lkdGg9IjE0MCUiIGhlaWdodD0iMTQwJSI+CiAgICAgIDxmZURyb3BTaGFkb3cgZHg9IjAiIGR5PSIxNiIgc3RkRGV2aWF0aW9uPSIyMCIgZmxvb2QtY29sb3I9IiM0QzFEOTUiIGZsb29kLW9wYWNpdHk9IjAuMTgiIC8+CiAgICA8L2ZpbHRlcj4KICA8L2RlZnM+CgogIDwhLS0gU3F1aXJjbGUgQmFzZSAtLT4KICA8cmVjdCB4PSIyNCIgeT0iMjQiIHdpZHRoPSI0NjQiIGhlaWdodD0iNDY0IiByeD0iMTI0IiBmaWxsPSJ1cmwoI2x1bWlHcmFkKSIgLz4KICA8IS0tIFN1YnRsZSBpbm5lciBhdXJhIHJpbmcgLS0+CiAgPHJlY3QgeD0iMzQiIHk9IjM0IiB3aWR0aD0iNDQ0IiBoZWlnaHQ9IjQ0NCIgcng9IjExNCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjRkZGRkZGIiBzdHJva2Utb3BhY2l0eT0iMC40NSIgc3Ryb2tlLXdpZHRoPSI0IiAvPgoKICA8IS0tIEZsb2F0aW5nIE1pbmkgQm9hcmQgQ2FyZCAtLT4KICA8ZyBmaWx0ZXI9InVybCgjc29mdFNoYWRvdykiPgogICAgPHJlY3QgeD0iMTE2IiB5PSIxMzIiIHdpZHRoPSIyNjgiIGhlaWdodD0iMjU2IiByeD0iNTQiIGZpbGw9InVybCgjZ2xhc3NDYXJkKSIgLz4KICA8L2c+CgogIDwhLS0gQ3V0ZSBLYW5iYW4gTWluaSBCYXJzIGluc2lkZSBjYXJkIC0tPgogIDxyZWN0IHg9IjE1NiIgeT0iMTgyIiB3aWR0aD0iMTEyIiBoZWlnaHQ9IjI2IiByeD0iMTMiIGZpbGw9IiNEREQ2RkUiIC8+CiAgPHJlY3QgeD0iMTU2IiB5PSIyMjYiIHdpZHRoPSI4NCIgaGVpZ2h0PSIyMiIgcng9IjExIiBmaWxsPSIjRkJDRkU4IiAvPgoKICA8IS0tIEJvbGQgRnJpZW5kbHkgQ2hlY2ttYXJrIC8gU21pbGUgQ3VydmUgLS0+CiAgPHBhdGggZD0iTTE2NCAzMDIgTDIxMiAzNDQgTDMzNCAyMTgiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzFFMUIyRSIgc3Ryb2tlLXdpZHRoPSIzNCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiAvPgoKICA8IS0tIEdlbiBaIDQtUG9pbnQgU3BhcmtsZSBTdGFyIChUb3AgUmlnaHQpIC0tPgogIDxwYXRoIGQ9Ik0zODggODYgQzM5MiAxMjYgNDA2IDE0MCA0NDYgMTQ0IEM0MDYgMTQ4IDM5MiAxNjIgMzg4IDIwMiBDMzg0IDE2MiAzNzAgMTQ4IDMzMCAxNDQgQzM3MCAxNDAgMzg0IDEyNiAzODggODYgWiIKICAgICAgICBmaWxsPSIjRkZGRkZGIiBzdHJva2U9IiMxRTFCMkUiIHN0cm9rZS13aWR0aD0iMTAiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIC8+CgogIDwhLS0gVGlueSBBY2NlbnQgRG90IC0tPgogIDxjaXJjbGUgY3g9IjExNCIgY3k9IjExMCIgcj0iMTQiIGZpbGw9IiNGRkZGRkYiIGZpbGwtb3BhY2l0eT0iMC45IiAvPgo8L3N2Zz4K" alt="Lumi logo" width="28" height="28" />
+      <span>Lumi — Daily Board</span>
+    </div>
+    <div class="print-meta" id="printMeta"></div>
+  </div>
+
+  <!-- Top Navigation Header -->
+  <header class="app-header no-print">
+    <div class="header-left">
+      <div class="brand-lockup">
+        <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MTIgNTEyIiB3aWR0aD0iNTEyIiBoZWlnaHQ9IjUxMiI+CiAgPGRlZnM+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9Imx1bWlHcmFkIiB4MT0iMCUiIHkxPSIwJSIgeDI9IjEwMCUiIHkyPSIxMDAlIj4KICAgICAgPHN0b3Agb2Zmc2V0PSIwJSIgc3RvcC1jb2xvcj0iI0M0QjVGRCIgLz4KICAgICAgPHN0b3Agb2Zmc2V0PSI1MCUiIHN0b3AtY29sb3I9IiNGOUE4RDQiIC8+CiAgICAgIDxzdG9wIG9mZnNldD0iMTAwJSIgc3RvcC1jb2xvcj0iIzg2RUZBQyIgLz4KICAgIDwvbGluZWFyR3JhZGllbnQ+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9ImdsYXNzQ2FyZCIgeDE9IjAlIiB5MT0iMCUiIHgyPSIwJSIgeTI9IjEwMCUiPgogICAgICA8c3RvcCBvZmZzZXQ9IjAlIiBzdG9wLWNvbG9yPSIjRkZGRkZGIiBzdG9wLW9wYWNpdHk9IjAuOTYiIC8+CiAgICAgIDxzdG9wIG9mZnNldD0iMTAwJSIgc3RvcC1jb2xvcj0iI0ZBRjVGRiIgc3RvcC1vcGFjaXR5PSIwLjkiIC8+CiAgICA8L2xpbmVhckdyYWRpZW50PgogICAgPGZpbHRlciBpZD0ic29mdFNoYWRvdyIgeD0iLTIwJSIgeT0iLTIwJSIgd2lkdGg9IjE0MCUiIGhlaWdodD0iMTQwJSI+CiAgICAgIDxmZURyb3BTaGFkb3cgZHg9IjAiIGR5PSIxNiIgc3RkRGV2aWF0aW9uPSIyMCIgZmxvb2QtY29sb3I9IiM0QzFEOTUiIGZsb29kLW9wYWNpdHk9IjAuMTgiIC8+CiAgICA8L2ZpbHRlcj4KICA8L2RlZnM+CgogIDwhLS0gU3F1aXJjbGUgQmFzZSAtLT4KICA8cmVjdCB4PSIyNCIgeT0iMjQiIHdpZHRoPSI0NjQiIGhlaWdodD0iNDY0IiByeD0iMTI0IiBmaWxsPSJ1cmwoI2x1bWlHcmFkKSIgLz4KICA8IS0tIFN1YnRsZSBpbm5lciBhdXJhIHJpbmcgLS0+CiAgPHJlY3QgeD0iMzQiIHk9IjM0IiB3aWR0aD0iNDQ0IiBoZWlnaHQ9IjQ0NCIgcng9IjExNCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjRkZGRkZGIiBzdHJva2Utb3BhY2l0eT0iMC40NSIgc3Ryb2tlLXdpZHRoPSI0IiAvPgoKICA8IS0tIEZsb2F0aW5nIE1pbmkgQm9hcmQgQ2FyZCAtLT4KICA8ZyBmaWx0ZXI9InVybCgjc29mdFNoYWRvdykiPgogICAgPHJlY3QgeD0iMTE2IiB5PSIxMzIiIHdpZHRoPSIyNjgiIGhlaWdodD0iMjU2IiByeD0iNTQiIGZpbGw9InVybCgjZ2xhc3NDYXJkKSIgLz4KICA8L2c+CgogIDwhLS0gQ3V0ZSBLYW5iYW4gTWluaSBCYXJzIGluc2lkZSBjYXJkIC0tPgogIDxyZWN0IHg9IjE1NiIgeT0iMTgyIiB3aWR0aD0iMTEyIiBoZWlnaHQ9IjI2IiByeD0iMTMiIGZpbGw9IiNEREQ2RkUiIC8+CiAgPHJlY3QgeD0iMTU2IiB5PSIyMjYiIHdpZHRoPSI4NCIgaGVpZ2h0PSIyMiIgcng9IjExIiBmaWxsPSIjRkJDRkU4IiAvPgoKICA8IS0tIEJvbGQgRnJpZW5kbHkgQ2hlY2ttYXJrIC8gU21pbGUgQ3VydmUgLS0+CiAgPHBhdGggZD0iTTE2NCAzMDIgTDIxMiAzNDQgTDMzNCAyMTgiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzFFMUIyRSIgc3Ryb2tlLXdpZHRoPSIzNCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiAvPgoKICA8IS0tIEdlbiBaIDQtUG9pbnQgU3BhcmtsZSBTdGFyIChUb3AgUmlnaHQpIC0tPgogIDxwYXRoIGQ9Ik0zODggODYgQzM5MiAxMjYgNDA2IDE0MCA0NDYgMTQ0IEM0MDYgMTQ4IDM5MiAxNjIgMzg4IDIwMiBDMzg0IDE2MiAzNzAgMTQ4IDMzMCAxNDQgQzM3MCAxNDAgMzg0IDEyNiAzODggODYgWiIKICAgICAgICBmaWxsPSIjRkZGRkZGIiBzdHJva2U9IiMxRTFCMkUiIHN0cm9rZS13aWR0aD0iMTAiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIC8+CgogIDwhLS0gVGlueSBBY2NlbnQgRG90IC0tPgogIDxjaXJjbGUgY3g9IjExNCIgY3k9IjExMCIgcj0iMTQiIGZpbGw9IiNGRkZGRkYiIGZpbGwtb3BhY2l0eT0iMC45IiAvPgo8L3N2Zz4K" alt="Lumi Logo" class="brand-logo" width="40" height="40" />
+        <div class="brand-text">
+          <div class="brand-title-row">
+            <h1 class="brand-name">lumi</h1>
+          </div>
+          <p class="brand-date" id="headerDate"></p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Active 25-Min Focus Timer Pill -->
+    <div class="focus-pill hidden" id="focusPill" role="status" aria-live="polite">
+      <div class="focus-pill-dot"></div>
+      <span class="focus-pill-time" id="focusPillTime">25:00</span>
+      <span class="focus-pill-task" id="focusPillTask">Focusing...</span>
+      <button type="button" class="focus-pill-btn" id="focusPillToggle" title="Pause / Resume">
+        <span id="focusPillToggleIcon">⏸</span>
+      </button>
+      <button type="button" class="focus-pill-btn focus-pill-done" id="focusPillComplete" title="Finish & Mark Done">
+        ✓
+      </button>
+      <button type="button" class="focus-pill-btn" id="focusPillStop" title="Stop Timer">
+        ✕
+      </button>
+    </div>
+
+    <div class="header-actions">
+
+      <button type="button" class="btn btn-primary" id="quickAddOpenBtn" title="Quick add task (Press N)">
+        <span class="btn-plus">+</span>
+        <span>New task</span>
+        <kbd class="kbd-hint">N</kbd>
+      </button>
+
+      <button type="button" class="btn btn-icon" id="themeToggleBtn" title="Toggle light / dark mode" aria-label="Toggle light or dark mode">
+        <span id="themeIcon">☀️</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Filter & Tools Bar -->
+  <section class="toolbar no-print" aria-label="Board filters and tools">
+    <div class="toolbar-left">
+      <div class="search-wrap">
+        <svg class="search-icon" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="11" cy="11" r="8"></circle>
+          <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+        </svg>
+        <input type="search" id="searchInput" class="search-input" placeholder="Search tasks..." aria-label="Search tasks" />
+        <kbd class="search-kbd" id="searchKbd">/</kbd>
+        <button type="button" class="search-clear hidden" id="searchClearBtn" aria-label="Clear search">✕</button>
+      </div>
+
+      <div class="tag-filters" id="tagFilters" role="group" aria-label="Filter by tag">
+        <button type="button" class="filter-pill active" data-tag="all">All</button>
+        <button type="button" class="filter-pill tag-study" data-tag="study"><span class="tag-dot"></span>Study</button>
+        <button type="button" class="filter-pill tag-work" data-tag="work"><span class="tag-dot"></span>Work</button>
+        <button type="button" class="filter-pill tag-personal" data-tag="personal"><span class="tag-dot"></span>Personal</button>
+        <button type="button" class="filter-pill tag-other" data-tag="other"><span class="tag-dot"></span>Other</button>
+        <button type="button" class="filter-pill filter-star" id="starFilterBtn" title="Show only important starred tasks">★ Starred</button>
+      </div>
+    </div>
+
+    <div class="toolbar-right">
+      <div class="action-dock">
+        <button type="button" class="dock-btn" id="clearDoneBtn" title="Remove all completed tasks">
+          <span>Clear done</span>
+          <span class="mini-badge hidden" id="doneCountBadge">0</span>
+        </button>
+        <span class="dock-sep"></span>
+        <button type="button" class="dock-btn" id="exportBtn" title="Download backup file">
+          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          <span>Export</span>
+        </button>
+        <button type="button" class="dock-btn" id="importBtn" title="Restore from backup file">
+          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+          <span>Import</span>
+        </button>
+        <input type="file" id="importFileInput" accept="application/json,.json" class="hidden" />
+        <span class="dock-sep"></span>
+        <button type="button" class="dock-btn" id="printWallBtn" title="Print board on one landscape page for your wall">
+          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+          <span>Print</span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Mobile Column Switcher Tabs -->
+  <nav class="mobile-tabs no-print" id="mobileTabs" aria-label="Switch board column">
+    <button type="button" class="mobile-tab" data-col="later">
+      <span class="col-dot dot-later"></span>
+      <span>Later</span>
+      <span class="tab-count" id="mobCount-later">0</span>
+    </button>
+    <button type="button" class="mobile-tab" data-col="week">
+      <span class="col-dot dot-week"></span>
+      <span>This Week</span>
+      <span class="tab-count" id="mobCount-week">0</span>
+    </button>
+    <button type="button" class="mobile-tab active" data-col="today">
+      <span class="col-dot dot-today"></span>
+      <span>Today</span>
+      <span class="tab-count" id="mobCount-today">0</span>
+    </button>
+    <button type="button" class="mobile-tab" data-col="done">
+      <span class="col-dot dot-done"></span>
+      <span>Done</span>
+      <span class="tab-count" id="mobCount-done">0</span>
+    </button>
+  </nav>
+
+  <!-- Kanban Board -->
+  <main class="board-container" id="boardContainer">
+    <div class="board-grid" id="boardGrid">
+      <!-- Column: Later -->
+      <section class="column column-later" data-col="later" aria-label="Later column">
+        <div class="column-header">
+          <div class="column-title-group">
+            <span class="col-dot dot-later"></span>
+            <h2 class="column-title">Later</h2>
+          </div>
+          <span class="column-count" id="count-later">0</span>
+        </div>
+        <div class="column-body" data-col="later" id="col-later"></div>
+        <button type="button" class="column-add-btn no-print" data-col="later">+ Add task</button>
+      </section>
+
+      <!-- Column: This Week -->
+      <section class="column column-week" data-col="week" aria-label="This Week column">
+        <div class="column-header">
+          <div class="column-title-group">
+            <span class="col-dot dot-week"></span>
+            <h2 class="column-title">This Week</h2>
+          </div>
+          <span class="column-count" id="count-week">0</span>
+        </div>
+        <div class="column-body" data-col="week" id="col-week"></div>
+        <button type="button" class="column-add-btn no-print" data-col="week">+ Add task</button>
+      </section>
+
+      <!-- Column: Today -->
+      <section class="column column-today" data-col="today" id="todayColumn" aria-label="Today column">
+        <div class="column-header">
+          <div class="column-title-group">
+            <span class="col-dot dot-today"></span>
+            <h2 class="column-title">Today</h2>
+          </div>
+          <span class="column-count" id="count-today">0</span>
+        </div>
+        <div class="column-body" data-col="today" id="col-today"></div>
+        <button type="button" class="column-add-btn no-print" data-col="today">+ Add task</button>
+      </section>
+
+      <!-- Column: Done -->
+      <section class="column column-done" data-col="done" aria-label="Done column">
+        <div class="column-header">
+          <div class="column-title-group">
+            <span class="col-dot dot-done"></span>
+            <h2 class="column-title">Done</h2>
+          </div>
+          <span class="column-count" id="count-done">0</span>
+        </div>
+        <div class="column-body" data-col="done" id="col-done"></div>
+        <button type="button" class="column-add-btn no-print" data-col="done">+ Add task</button>
+      </section>
+    </div>
+  </main>
+
+  <!-- Fast Quick-Add Modal (Press N -> Type -> Enter) -->
+  <div class="quick-add-backdrop hidden no-print" id="quickAddBackdrop">
+    <form class="quick-add-modal" id="quickAddForm">
+      <div class="quick-add-top">
+        <span class="quick-add-spark">✦</span>
+        <input
+          type="text"
+          id="quickAddInput"
+          class="quick-add-input"
+          placeholder="What's on your mind? Type & hit Enter..."
+          autocomplete="off"
+          required
+        />
+        <button type="button" class="quick-add-star" id="quickAddStarBtn" title="Mark as important">☆</button>
+      </div>
+      <div class="quick-add-options">
+        <div class="quick-add-group" id="quickAddTags">
+          <button type="button" class="qa-chip active tag-study" data-tag="study">Study</button>
+          <button type="button" class="qa-chip tag-work" data-tag="work">Work</button>
+          <button type="button" class="qa-chip tag-personal" data-tag="personal">Personal</button>
+          <button type="button" class="qa-chip tag-other" data-tag="other">Other</button>
+        </div>
+        <div class="quick-add-right">
+          <select id="quickAddCol" class="qa-select" aria-label="Select column">
+            <option value="today">Today</option>
+            <option value="week">This Week</option>
+            <option value="later">Later</option>
+            <option value="done">Done</option>
+          </select>
+          <button type="submit" class="btn btn-primary btn-sm">Add ↵</button>
+        </div>
+      </div>
+    </form>
+  </div>
+
+  <!-- Notion-Style Side Panel Drawer -->
+  <div class="drawer-backdrop hidden no-print" id="drawerBackdrop"></div>
+  <aside class="side-drawer no-print" id="sideDrawer" aria-hidden="true" aria-label="Edit task details">
+    <div class="drawer-header">
+      <div class="drawer-header-left">
+        <button type="button" class="drawer-star-btn" id="drawerStarBtn" title="Pin important task to top">
+          <span id="drawerStarIcon">☆</span>
+          <span id="drawerStarLabel">Important</span>
+        </button>
+      </div>
+      <div class="drawer-header-right">
+        <button type="button" class="btn btn-glass btn-sm" id="drawerDuplicateBtn" title="Duplicate task">Duplicate</button>
+        <button type="button" class="btn btn-danger-soft btn-sm" id="drawerDeleteBtn" title="Delete task">Delete</button>
+        <button type="button" class="drawer-close-btn" id="drawerCloseBtn" aria-label="Close panel">✕</button>
+      </div>
+    </div>
+
+    <div class="drawer-body">
+      <textarea
+        id="drawerTitle"
+        class="drawer-title-input"
+        rows="2"
+        placeholder="Task title..."
+      ></textarea>
+
+      <div class="drawer-props">
+        <div class="prop-row">
+          <span class="prop-label">Column</span>
+          <div class="prop-pills" id="drawerColPills">
+            <button type="button" class="prop-pill" data-col="later">Later</button>
+            <button type="button" class="prop-pill" data-col="week">This Week</button>
+            <button type="button" class="prop-pill" data-col="today">Today</button>
+            <button type="button" class="prop-pill" data-col="done">Done</button>
+          </div>
+        </div>
+
+        <div class="prop-row">
+          <span class="prop-label">Tag</span>
+          <div class="prop-pills" id="drawerTagPills">
+            <button type="button" class="prop-pill tag-study" data-tag="study">Study</button>
+            <button type="button" class="prop-pill tag-work" data-tag="work">Work</button>
+            <button type="button" class="prop-pill tag-personal" data-tag="personal">Personal</button>
+            <button type="button" class="prop-pill tag-other" data-tag="other">Other</button>
+          </div>
+        </div>
+
+        <div class="prop-row">
+          <span class="prop-label">Due date</span>
+          <div class="prop-date-wrap">
+            <input type="date" id="drawerDueDate" class="drawer-date-input" />
+            <div class="date-quick-btns">
+              <button type="button" class="date-chip" data-preset="today">Today</button>
+              <button type="button" class="date-chip" data-preset="tomorrow">Tomorrow</button>
+              <button type="button" class="date-chip" data-preset="clear">Clear</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="prop-row">
+          <span class="prop-label">Focus</span>
+          <div class="prop-focus-wrap">
+            <button type="button" class="btn btn-glass btn-sm" id="drawerFocusBtn">
+              ▶ Start 25m Focus
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="drawer-divider"></div>
+
+      <div class="drawer-notes-section">
+        <label for="drawerNotes" class="drawer-notes-label">Notes</label>
+        <textarea
+          id="drawerNotes"
+          class="drawer-notes-input"
+          placeholder="Add study links, syllabus pages, quick thoughts..."
+        ></textarea>
+      </div>
+    </div>
+
+    <div class="drawer-footer">
+      <span class="drawer-saved-hint" id="drawerSavedHint">Saved on device ✓</span>
+      <button type="button" class="btn btn-primary btn-sm" id="drawerDoneBtn">Done</button>
+    </div>
+  </aside>
+  <!-- Install Guide Modal -->
+  <div class="modal-backdrop hidden no-print" id="installModalBackdrop">
+    <div class="info-modal" role="dialog" aria-modal="true" aria-labelledby="installModalTitle">
+      <div class="info-modal-head">
+        <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MTIgNTEyIiB3aWR0aD0iNTEyIiBoZWlnaHQ9IjUxMiI+CiAgPGRlZnM+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9Imx1bWlHcmFkIiB4MT0iMCUiIHkxPSIwJSIgeDI9IjEwMCUiIHkyPSIxMDAlIj4KICAgICAgPHN0b3Agb2Zmc2V0PSIwJSIgc3RvcC1jb2xvcj0iI0M0QjVGRCIgLz4KICAgICAgPHN0b3Agb2Zmc2V0PSI1MCUiIHN0b3AtY29sb3I9IiNGOUE4RDQiIC8+CiAgICAgIDxzdG9wIG9mZnNldD0iMTAwJSIgc3RvcC1jb2xvcj0iIzg2RUZBQyIgLz4KICAgIDwvbGluZWFyR3JhZGllbnQ+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9ImdsYXNzQ2FyZCIgeDE9IjAlIiB5MT0iMCUiIHgyPSIwJSIgeTI9IjEwMCUiPgogICAgICA8c3RvcCBvZmZzZXQ9IjAlIiBzdG9wLWNvbG9yPSIjRkZGRkZGIiBzdG9wLW9wYWNpdHk9IjAuOTYiIC8+CiAgICAgIDxzdG9wIG9mZnNldD0iMTAwJSIgc3RvcC1jb2xvcj0iI0ZBRjVGRiIgc3RvcC1vcGFjaXR5PSIwLjkiIC8+CiAgICA8L2xpbmVhckdyYWRpZW50PgogICAgPGZpbHRlciBpZD0ic29mdFNoYWRvdyIgeD0iLTIwJSIgeT0iLTIwJSIgd2lkdGg9IjE0MCUiIGhlaWdodD0iMTQwJSI+CiAgICAgIDxmZURyb3BTaGFkb3cgZHg9IjAiIGR5PSIxNiIgc3RkRGV2aWF0aW9uPSIyMCIgZmxvb2QtY29sb3I9IiM0QzFEOTUiIGZsb29kLW9wYWNpdHk9IjAuMTgiIC8+CiAgICA8L2ZpbHRlcj4KICA8L2RlZnM+CgogIDwhLS0gU3F1aXJjbGUgQmFzZSAtLT4KICA8cmVjdCB4PSIyNCIgeT0iMjQiIHdpZHRoPSI0NjQiIGhlaWdodD0iNDY0IiByeD0iMTI0IiBmaWxsPSJ1cmwoI2x1bWlHcmFkKSIgLz4KICA8IS0tIFN1YnRsZSBpbm5lciBhdXJhIHJpbmcgLS0+CiAgPHJlY3QgeD0iMzQiIHk9IjM0IiB3aWR0aD0iNDQ0IiBoZWlnaHQ9IjQ0NCIgcng9IjExNCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjRkZGRkZGIiBzdHJva2Utb3BhY2l0eT0iMC40NSIgc3Ryb2tlLXdpZHRoPSI0IiAvPgoKICA8IS0tIEZsb2F0aW5nIE1pbmkgQm9hcmQgQ2FyZCAtLT4KICA8ZyBmaWx0ZXI9InVybCgjc29mdFNoYWRvdykiPgogICAgPHJlY3QgeD0iMTE2IiB5PSIxMzIiIHdpZHRoPSIyNjgiIGhlaWdodD0iMjU2IiByeD0iNTQiIGZpbGw9InVybCgjZ2xhc3NDYXJkKSIgLz4KICA8L2c+CgogIDwhLS0gQ3V0ZSBLYW5iYW4gTWluaSBCYXJzIGluc2lkZSBjYXJkIC0tPgogIDxyZWN0IHg9IjE1NiIgeT0iMTgyIiB3aWR0aD0iMTEyIiBoZWlnaHQ9IjI2IiByeD0iMTMiIGZpbGw9IiNEREQ2RkUiIC8+CiAgPHJlY3QgeD0iMTU2IiB5PSIyMjYiIHdpZHRoPSI4NCIgaGVpZ2h0PSIyMiIgcng9IjExIiBmaWxsPSIjRkJDRkU4IiAvPgoKICA8IS0tIEJvbGQgRnJpZW5kbHkgQ2hlY2ttYXJrIC8gU21pbGUgQ3VydmUgLS0+CiAgPHBhdGggZD0iTTE2NCAzMDIgTDIxMiAzNDQgTDMzNCAyMTgiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzFFMUIyRSIgc3Ryb2tlLXdpZHRoPSIzNCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiAvPgoKICA8IS0tIEdlbiBaIDQtUG9pbnQgU3BhcmtsZSBTdGFyIChUb3AgUmlnaHQpIC0tPgogIDxwYXRoIGQ9Ik0zODggODYgQzM5MiAxMjYgNDA2IDE0MCA0NDYgMTQ0IEM0MDYgMTQ4IDM5MiAxNjIgMzg4IDIwMiBDMzg0IDE2MiAzNzAgMTQ4IDMzMCAxNDQgQzM3MCAxNDAgMzg0IDEyNiAzODggODYgWiIKICAgICAgICBmaWxsPSIjRkZGRkZGIiBzdHJva2U9IiMxRTFCMkUiIHN0cm9rZS13aWR0aD0iMTAiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIC8+CgogIDwhLS0gVGlueSBBY2NlbnQgRG90IC0tPgogIDxjaXJjbGUgY3g9IjExNCIgY3k9IjExMCIgcj0iMTQiIGZpbGw9IiNGRkZGRkYiIGZpbGwtb3BhY2l0eT0iMC45IiAvPgo8L3N2Zz4K" alt="Lumi" width="36" height="36" />
+        <h3 id="installModalTitle">Install Lumi App</h3>
+      </div>
+      <p class="info-modal-desc" id="installModalText">
+        Open Lumi like a native app on your phone, tablet, or laptop — works offline too.
+      </p>
+      <ol class="install-steps" id="installStepsList">
+        <li><strong>Samsung / Android:</strong> Tap <strong>⋮</strong> or <strong>≡</strong> → <strong>Add page to</strong> → <strong>Home screen</strong>.</li>
+        <li><strong>iPhone / iPad (Safari):</strong> Tap <strong>Share ↑</strong> → <strong>Add to Home Screen</strong>.</li>
+        <li><strong>Laptop (Chrome / Edge):</strong> Click the <strong>Install ⊕</strong> icon in the address bar.</li>
+      </ol>
+      <button type="button" class="btn btn-primary" id="installModalClose">Got it</button>
+    </div>
+  </div>
+
+  <!-- Confetti Canvas & Toast Notification Container -->
+  <canvas id="confettiCanvas" class="confetti-canvas no-print" aria-hidden="true"></canvas>
+  <div class="toast-container no-print" id="toastContainer" aria-live="polite"></div>
+
+  <script>
+/* =========================================================
+   Lumi — Student Daily Kanban Board
+   Zero-dependency, offline-ready, local-first PWA
+   ========================================================= */
+
+(() => {
+  'use strict';
+
+  const STORAGE_KEY = 'lumi_student_board_v1';
+  const FOCUS_DURATION_SEC = 25 * 60;
+
+  const TAG_META = {
+    study: { label: 'Study', className: 'tag-study' },
+    work: { label: 'Work', className: 'tag-work' },
+    personal: { label: 'Personal', className: 'tag-personal' },
+    other: { label: 'Other', className: 'tag-other' },
+  };
+
+  const DEMO_TITLES = new Set([
+    'Finish Bio lecture notes (Ch. 6)',
+    'Reply to lab TA email about partner',
+    'Grocery run — oat milk, matcha & berries',
+    'Review calculus problem set #4',
+    'Organize Notion summer internship folder',
+    'Set up Lumi daily board ✨',
+  ]);
+
+  const EMPTY_MESSAGES = {
+    later: { emoji: '🫧', text: "Clean slate\nPark future ideas for later" },
+    week: { emoji: '🌿', text: "Quiet week ahead\nDrag tasks here to plan" },
+    today: { emoji: '✦', text: "Fresh mind, zero clutter\nPress N to add today's focus" },
+    done: { emoji: '🏆', text: "Ready for wins\nCheck off a task to celebrate" },
+  };
+
+  const WIN_MESSAGES = [
+    'Slayed it ✨',
+    'One less thing 🌱',
+    'Main character energy 💫',
+    'Checked off! Nice work 🫧',
+    'Look at you go 🌟',
+  ];
+
+  // =======================================================
+  // State
+  // =======================================================
+  let state = {
+    tasks: [],
+    theme: 'dark',
+    activeMobileCol: 'today',
+    syncCode: '',
+    hasUserEdited: false,
+    cleanedDemoV1: true,
+    deletedIds: {},
+    updatedAt: 0,
+  };
+
+  let filters = {
+    search: '',
+    tag: 'all',
+    starredOnly: false,
+  };
+
+  let activeDrawerTaskId = null;
+  let quickAddImportant = false;
+  let quickAddTag = 'study';
+  let lastRenderedDay = '';
+  let syncPushTimer = null;
+  let syncPollTimer = null;
+  let syncInFlight = false;
+
+  // 25-minute Focus Timer state
+  let focusTimer = {
+    taskId: null,
+    remainingSec: FOCUS_DURATION_SEC,
+    running: false,
+    intervalId: null,
+  };
+
+  // Drag state
+  let drag = null;
+  let deferredInstallPrompt = null;
+  let undoBuffer = null;
+
+  // =======================================================
+  // DOM References
+  // =======================================================
+  const $ = (sel) => document.querySelector(sel);
+  const $$ = (sel) => Array.from(document.querySelectorAll(sel));
+
+  const els = {
+    headerDate: $('#headerDate'),
+    printMeta: $('#printMeta'),
+    themeToggleBtn: $('#themeToggleBtn'),
+    themeIcon: $('#themeIcon'),
+    installModalBackdrop: $('#installModalBackdrop'),
+    installModalClose: $('#installModalClose'),
+
+    focusPill: $('#focusPill'),
+    focusPillTime: $('#focusPillTime'),
+    focusPillTask: $('#focusPillTask'),
+    focusPillToggle: $('#focusPillToggle'),
+    focusPillToggleIcon: $('#focusPillToggleIcon'),
+    focusPillComplete: $('#focusPillComplete'),
+    focusPillStop: $('#focusPillStop'),
+
+    searchInput: $('#searchInput'),
+    searchKbd: $('#searchKbd'),
+    searchClearBtn: $('#searchClearBtn'),
+    tagFilters: $('#tagFilters'),
+    starFilterBtn: $('#starFilterBtn'),
+
+    clearDoneBtn: $('#clearDoneBtn'),
+    doneCountBadge: $('#doneCountBadge'),
+    exportBtn: $('#exportBtn'),
+    importBtn: $('#importBtn'),
+    importFileInput: $('#importFileInput'),
+    printWallBtn: $('#printWallBtn'),
+
+    mobileTabs: $('#mobileTabs'),
+    todayColumn: $('#todayColumn'),
+
+    quickAddOpenBtn: $('#quickAddOpenBtn'),
+    quickAddBackdrop: $('#quickAddBackdrop'),
+    quickAddForm: $('#quickAddForm'),
+    quickAddInput: $('#quickAddInput'),
+    quickAddStarBtn: $('#quickAddStarBtn'),
+    quickAddTags: $('#quickAddTags'),
+    quickAddCol: $('#quickAddCol'),
+
+    drawerBackdrop: $('#drawerBackdrop'),
+    sideDrawer: $('#sideDrawer'),
+    drawerCloseBtn: $('#drawerCloseBtn'),
+    drawerDoneBtn: $('#drawerDoneBtn'),
+    drawerStarBtn: $('#drawerStarBtn'),
+    drawerStarIcon: $('#drawerStarIcon'),
+    drawerStarLabel: $('#drawerStarLabel'),
+    drawerDuplicateBtn: $('#drawerDuplicateBtn'),
+    drawerDeleteBtn: $('#drawerDeleteBtn'),
+    drawerTitle: $('#drawerTitle'),
+    drawerColPills: $('#drawerColPills'),
+    drawerTagPills: $('#drawerTagPills'),
+    drawerDueDate: $('#drawerDueDate'),
+    drawerFocusBtn: $('#drawerFocusBtn'),
+    drawerNotes: $('#drawerNotes'),
+    drawerSavedHint: $('#drawerSavedHint'),
+
+    confettiCanvas: $('#confettiCanvas'),
+    toastContainer: $('#toastContainer'),
+  };
+
+  // =======================================================
+  // Helpers
+  // =======================================================
+  function uid() {
+    if (window.crypto && crypto.randomUUID) return crypto.randomUUID();
+    return 't_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 8);
+  }
+
+  function todayISO() {
+    const d = new Date();
+    const y = d.getFullYear();
+    const m = String(d.getMonth() + 1).padStart(2, '0');
+    const day = String(d.getDate()).padStart(2, '0');
+    return `${y}-${m}-${day}`;
+  }
+
+  function tomorrowISO() {
+    const d = new Date();
+    d.setDate(d.getDate() + 1);
+    const y = d.getFullYear();
+    const m = String(d.getMonth() + 1).padStart(2, '0');
+    const day = String(d.getDate()).padStart(2, '0');
+    return `${y}-${m}-${day}`;
+  }
+
+  function formatDueDate(iso) {
+    if (!iso) return null;
+    const today = todayISO();
+    const tmrw = tomorrowISO();
+    if (iso === today) return { text: 'Today', status: 'is-today' };
+    if (iso === tmrw) return { text: 'Tomorrow', status: '' };
+    const [y, m, d] = iso.split('-').map(Number);
+    const dateObj = new Date(y, m - 1, d);
+    const label = dateObj.toLocaleDateString(undefined, { month: 'short', day: 'numeric' });
+    return {
+      text: label,
+      status: iso < today ? 'is-overdue' : '',
+    };
+  }
+
+  function formatTimeMMSS(sec) {
+    const m = Math.floor(sec / 60);
+    const s = sec % 60;
+    return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+  }
+
+  function updateDateLabels() {
+    const now = new Date();
+    const pretty = now.toLocaleDateString(undefined, {
+      weekday: 'short',
+      month: 'short',
+      day: 'numeric',
+    });
+    els.headerDate.textContent = `${pretty} • Daily Board`;
+    const todayCount = state.tasks.filter((t) => t.column === 'today').length;
+    els.printMeta.textContent = `${pretty}  •  Today: ${todayCount}`;
+  }
+
+  // =======================================================
+  // Storage (Clean Slate, No Demo Tasks)
+  // =======================================================
+  function loadState() {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        if (parsed && Array.isArray(parsed.tasks)) {
+          let loadedTasks = parsed.tasks.map((t, idx) => ({
+            id: String(t.id || uid()),
+            title: String(t.title || 'Untitled task'),
+            column: ['later', 'week', 'today', 'done'].includes(t.column) ? t.column : 'today',
+            tag: TAG_META[t.tag] ? t.tag : 'other',
+            important: Boolean(t.important),
+            notes: String(t.notes || ''),
+            dueDate: String(t.dueDate || ''),
+            order: typeof t.order === 'number' ? t.order : (idx + 1) * 100,
+            createdAt: typeof t.createdAt === 'number' ? t.createdAt : Date.now(),
+            updatedAt: typeof t.updatedAt === 'number' ? t.updatedAt : (typeof t.createdAt === 'number' ? t.createdAt : Date.now()),
+          }));
+
+          const deletedIds = parsed.deletedIds && typeof parsed.deletedIds === 'object' ? { ...parsed.deletedIds } : {};
+          let needsSave = false;
+
+          // Automatically remove any untouched old demo tasks on upgrade
+          if (!parsed.cleanedDemoV1) {
+            const now = Date.now();
+            loadedTasks = loadedTasks.filter((t) => {
+              if (DEMO_TITLES.has(t.title)) {
+                deletedIds[t.id] = now;
+                needsSave = true;
+                return false;
+              }
+              return true;
+            });
+          }
+
+          state.tasks = loadedTasks;
+          state.theme = parsed.theme === 'light' ? 'light' : 'dark';
+          state.activeMobileCol = ['later', 'week', 'today', 'done'].includes(parsed.activeMobileCol)
+            ? parsed.activeMobileCol
+            : 'today';
+          state.syncCode = typeof parsed.syncCode === 'string' ? parsed.syncCode : '';
+          state.hasUserEdited = loadedTasks.length > 0 || Boolean(parsed.hasUserEdited);
+          state.cleanedDemoV1 = true;
+          state.deletedIds = deletedIds;
+          state.updatedAt = typeof parsed.updatedAt === 'number' ? parsed.updatedAt : 0;
+
+          if (needsSave) {
+            saveState({ sync: Boolean(state.syncCode), markEdited: false });
+          }
+          return;
+        }
+      }
+    } catch (e) {
+      console.warn('Could not load saved state:', e);
+    }
+
+    // First visit defaults: clean slate, dark obsidian mode
+    state.theme = 'dark';
+    state.tasks = [];
+    state.hasUserEdited = false;
+    state.cleanedDemoV1 = true;
+    saveState({ sync: false, markEdited: false });
+  }
+
+  function saveState({ sync = true, markEdited = true } = {}) {
+    if (markEdited) {
+      state.hasUserEdited = true;
+      state.updatedAt = Date.now();
+    }
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    } catch (e) {
+      console.warn('Could not save state:', e);
+    }
+    updateDateLabels();
+    if (sync && state.syncCode) {
+      scheduleCloudPush();
+    }
+  }
+
+  // =======================================================
+  // Theme
+  // =======================================================
+  function applyTheme() {
+    document.documentElement.setAttribute('data-theme', state.theme);
+    els.themeIcon.textContent = state.theme === 'dark' ? '☀️' : '🌙';
+    const metaTheme = document.querySelector('meta[name="theme-color"]');
+    if (metaTheme) {
+      metaTheme.setAttribute('content', state.theme === 'dark' ? '#07070C' : '#F9F8F5');
+    }
+  }
+
+  function toggleTheme() {
+    state.theme = state.theme === 'dark' ? 'light' : 'dark';
+    applyTheme();
+    saveState();
+  }
+
+  // =======================================================
+  // Sorting & Filtering
+  // =======================================================
+  function getColumnTasks(col, applyFilters = true) {
+    const q = filters.search.trim().toLowerCase();
+    return state.tasks
+      .filter((t) => {
+        if (t.column !== col) return false;
+        if (!applyFilters) return true;
+        if (filters.tag !== 'all' && t.tag !== filters.tag) return false;
+        if (filters.starredOnly && !t.important) return false;
+        if (q) {
+          const hay = (t.title + ' ' + t.notes).toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      })
+      .sort((a, b) => {
+        // Important starred cards always rise to the top of their column
+        if (a.important !== b.important) return a.important ? -1 : 1;
+        if (a.order !== b.order) return a.order - b.order;
+        return a.createdAt - b.createdAt;
+      });
+  }
+
+  function normalizeColumnOrders(col) {
+    const list = getColumnTasks(col, false);
+    list.forEach((t, i) => {
+      t.order = (i + 1) * 100;
+    });
+  }
+
+  // =======================================================
+  // Rendering
+  // =======================================================
+  function renderBoard() {
+    const cols = ['later', 'week', 'today', 'done'];
+    const totalDone = state.tasks.filter((t) => t.column === 'done').length;
+
+    // Update Done badge
+    els.doneCountBadge.textContent = totalDone;
+    els.doneCountBadge.classList.toggle('hidden', totalDone === 0);
+
+    // Update mobile tabs
+    $$('.mobile-tab').forEach((tab) => {
+      const col = tab.dataset.col;
+      tab.classList.toggle('active', col === state.activeMobileCol);
+      const countBadge = $(`#mobCount-${col}`);
+      countBadge.textContent = state.tasks.filter((t) => t.column === col).length;
+    });
+
+    // Render each column
+    cols.forEach((col) => {
+      const colEl = $(`.column[data-col="${col}"]`);
+      colEl.classList.toggle('mobile-active', col === state.activeMobileCol);
+
+      const countEl = $(`#count-${col}`);
+      countEl.textContent = state.tasks.filter((t) => t.column === col).length;
+
+      const body = $(`#col-${col}`);
+      body.innerHTML = '';
+
+      const visibleTasks = getColumnTasks(col, true);
+      if (visibleTasks.length === 0) {
+        const empty = document.createElement('div');
+        empty.className = 'empty-state';
+        const isFiltered = filters.search || filters.tag !== 'all' || filters.starredOnly;
+        const info = EMPTY_MESSAGES[col];
+        empty.innerHTML = isFiltered
+          ? `<span class="empty-state-emoji">🔍</span>No matching tasks`
+          : `<span class="empty-state-emoji">${info.emoji}</span>${info.text.replace('\n', '<br>')}`;
+        body.appendChild(empty);
+        return;
+      }
+
+      visibleTasks.forEach((task) => {
+        body.appendChild(createCardElement(task));
+      });
+    });
+
+    updateDateLabels();
+  }
+
+  function createCardElement(task) {
+    const card = document.createElement('article');
+    card.className = 'task-card';
+    card.dataset.id = task.id;
+    card.dataset.col = task.column;
+    if (task.important) card.classList.add('is-important');
+    if (task.column === 'done') card.classList.add('is-done');
+
+    // Top row: checkbox + title + star + grip
+    const top = document.createElement('div');
+    top.className = 'card-top';
+
+    const checkBtn = document.createElement('button');
+    checkBtn.type = 'button';
+    checkBtn.className = 'card-check';
+    checkBtn.title = task.column === 'done' ? 'Move back to Today' : 'Mark Done';
+    checkBtn.setAttribute('aria-label', checkBtn.title);
+    checkBtn.textContent = '✓';
+    checkBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      toggleTaskDone(task.id, checkBtn);
+    });
+
+    const title = document.createElement('p');
+    title.className = 'card-title';
+    title.textContent = task.title;
+
+    const actions = document.createElement('div');
+    actions.className = 'card-actions-right';
+
+    const starBtn = document.createElement('button');
+    starBtn.type = 'button';
+    starBtn.className = 'card-star-btn' + (task.important ? ' active' : '');
+    starBtn.title = task.important ? 'Unstar' : 'Mark important (moves to top)';
+    starBtn.setAttribute('aria-label', starBtn.title);
+    starBtn.textContent = task.important ? '★' : '☆';
+    starBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      toggleTaskImportant(task.id);
+    });
+
+    const grip = document.createElement('button');
+    grip.type = 'button';
+    grip.className = 'card-grip';
+    grip.title = 'Drag to reorder or move';
+    grip.setAttribute('aria-label', 'Drag handle');
+    grip.textContent = '⋮⋮';
+
+    actions.appendChild(starBtn);
+    actions.appendChild(grip);
+
+    top.appendChild(checkBtn);
+    top.appendChild(title);
+    top.appendChild(actions);
+    card.appendChild(top);
+
+    // Optional Notes Preview
+    if (task.notes && task.notes.trim()) {
+      const notes = document.createElement('p');
+      notes.className = 'card-notes-preview';
+      notes.textContent = task.notes.trim();
+      card.appendChild(notes);
+    }
+
+    // Meta row: Tag + Due Date + Notes dot
+    const meta = document.createElement('div');
+    meta.className = 'card-meta';
+
+    const tagInfo = TAG_META[task.tag] || TAG_META.other;
+    const tagBadge = document.createElement('span');
+    tagBadge.className = `tag-badge ${tagInfo.className}`;
+    tagBadge.textContent = tagInfo.label;
+    meta.appendChild(tagBadge);
+
+    const dueInfo = formatDueDate(task.dueDate);
+    if (dueInfo) {
+      const dueBadge = document.createElement('span');
+      dueBadge.className = `due-badge ${dueInfo.status}`;
+      dueBadge.textContent = `📅 ${dueInfo.text}`;
+      meta.appendChild(dueBadge);
+    }
+
+    if (task.notes && task.notes.trim()) {
+      const noteDot = document.createElement('span');
+      noteDot.className = 'note-dot';
+      noteDot.title = 'Has notes';
+      noteDot.textContent = '📝';
+      meta.appendChild(noteDot);
+    }
+
+    card.appendChild(meta);
+
+    // 25-minute Focus Timer button on cards in Today!
+    if (task.column === 'today') {
+      const focusRow = document.createElement('div');
+      focusRow.className = 'card-focus-row';
+      const isThisFocus = focusTimer.taskId === task.id;
+      const focusBtn = document.createElement('button');
+      focusBtn.type = 'button';
+      focusBtn.className = 'card-focus-btn' + (isThisFocus ? ' is-active' : '');
+      if (isThisFocus) {
+        focusBtn.textContent = `${focusTimer.running ? '⏸' : '▶'} ${formatTimeMMSS(focusTimer.remainingSec)}`;
+      } else {
+        focusBtn.textContent = '⏱ 25m Focus';
+      }
+      focusBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        if (focusTimer.taskId === task.id) {
+          toggleFocusPause();
+        } else {
+          startFocusTimer(task.id);
+        }
+      });
+      focusRow.appendChild(focusBtn);
+      card.appendChild(focusRow);
+    }
+
+    // Attach smooth Pointer Events Drag & Click handler
+    attachPointerHandlers(card, grip, task.id);
+
+    return card;
+  }
+
+  // =======================================================
+  // Task Mutations
+  // =======================================================
+  function addTask({ title, column = 'today', tag = 'study', important = false, notes = '', dueDate = '' }) {
+    const cleanTitle = title.trim();
+    if (!cleanTitle) return null;
+
+    const existing = getColumnTasks(column, false);
+    const maxOrder = existing.reduce((max, t) => Math.max(max, t.order), 0);
+
+    const now = Date.now();
+    const task = {
+      id: uid(),
+      title: cleanTitle,
+      column,
+      tag: TAG_META[tag] ? tag : 'other',
+      important: Boolean(important),
+      notes,
+      dueDate,
+      order: maxOrder + 100,
+      createdAt: now,
+      updatedAt: now,
+    };
+
+    state.tasks.push(task);
+    saveState();
+
+    // If on mobile, switch to the column where task was added
+    if (window.innerWidth <= 720) {
+      state.activeMobileCol = column;
+    }
+
+    renderBoard();
+    if (column === 'done') triggerCelebration();
+    return task;
+  }
+
+  function toggleTaskDone(taskId, originEl = null) {
+    const task = state.tasks.find((t) => t.id === taskId);
+    if (!task) return;
+
+    if (task.column === 'done') {
+      task.column = 'today';
+      const todayMax = getColumnTasks('today', false).reduce((m, t) => Math.max(m, t.order), 0);
+      task.order = todayMax + 100;
+      task.updatedAt = Date.now();
+      saveState();
+      renderBoard();
+      showToast('Moved back to Today ☀️');
+    } else {
+      task.column = 'done';
+      const doneMax = getColumnTasks('done', false).reduce((m, t) => Math.max(m, t.order), 0);
+      task.order = doneMax + 100;
+      task.updatedAt = Date.now();
+      if (focusTimer.taskId === task.id) {
+        stopFocusTimer();
+      }
+      saveState();
+      renderBoard();
+      triggerCelebration(originEl);
+    }
+
+    if (activeDrawerTaskId === taskId) {
+      syncDrawerValues(task);
+    }
+  }
+
+  function toggleTaskImportant(taskId) {
+    const task = state.tasks.find((t) => t.id === taskId);
+    if (!task) return;
+    task.important = !task.important;
+    task.updatedAt = Date.now();
+    if (task.important) {
+      // Put newly starred task at top of starred group or top of column
+      const minOrder = getColumnTasks(task.column, false).reduce((m, t) => Math.min(m, t.order), 100);
+      task.order = minOrder - 50;
+    }
+    normalizeColumnOrders(task.column);
+    saveState();
+    renderBoard();
+    if (activeDrawerTaskId === taskId) {
+      syncDrawerValues(task);
+    }
+  }
+
+  function moveTask(taskId, targetCol, targetIndexInCol = null) {
+    const task = state.tasks.find((t) => t.id === taskId);
+    if (!task) return;
+
+    const prevCol = task.column;
+    task.column = targetCol;
+    task.updatedAt = Date.now();
+
+    // If moved out of Today while focusing, stop focus timer cleanly
+    if (prevCol === 'today' && targetCol !== 'today' && focusTimer.taskId === taskId) {
+      stopFocusTimer();
+    }
+
+    // Recompute order within same priority tier (important vs normal)
+    const destTasks = getColumnTasks(targetCol, false).filter((t) => t.id !== taskId);
+    if (targetIndexInCol === null || targetIndexInCol >= destTasks.length) {
+      const maxOrder = destTasks.reduce((m, t) => Math.max(m, t.order), 0);
+      task.order = maxOrder + 100;
+    } else {
+      // Insert cleanly near the visual index
+      destTasks.splice(Math.max(0, targetIndexInCol), 0, task);
+      destTasks.forEach((t, idx) => {
+        t.order = (idx + 1) * 100;
+      });
+    }
+
+    normalizeColumnOrders(targetCol);
+    if (prevCol !== targetCol) normalizeColumnOrders(prevCol);
+
+    saveState();
+    renderBoard();
+
+    if (targetCol === 'done' && prevCol !== 'done') {
+      triggerCelebration();
+    }
+    if (activeDrawerTaskId === taskId) {
+      syncDrawerValues(task);
+    }
+  }
+
+  function deleteTask(taskId) {
+    const idx = state.tasks.findIndex((t) => t.id === taskId);
+    if (idx === -1) return;
+    const removed = state.tasks.splice(idx, 1)[0];
+    state.deletedIds[removed.id] = Date.now();
+    if (focusTimer.taskId === taskId) stopFocusTimer();
+    if (activeDrawerTaskId === taskId) closeDrawer();
+
+    saveState();
+    renderBoard();
+
+    undoBuffer = [removed];
+    showToast('Task deleted', () => {
+      if (!undoBuffer) return;
+      undoBuffer.forEach((t) => {
+        delete state.deletedIds[t.id];
+        t.updatedAt = Date.now();
+      });
+      state.tasks.push(...undoBuffer);
+      undoBuffer = null;
+      saveState();
+      renderBoard();
+    });
+  }
+
+  function clearDoneTasks() {
+    const doneTasks = state.tasks.filter((t) => t.column === 'done');
+    if (doneTasks.length === 0) {
+      showToast('Nothing to clear ✨');
+      return;
+    }
+    const now = Date.now();
+    doneTasks.forEach((t) => {
+      state.deletedIds[t.id] = now;
+    });
+    undoBuffer = doneTasks;
+    state.tasks = state.tasks.filter((t) => t.column !== 'done');
+    if (activeDrawerTaskId && doneTasks.some((t) => t.id === activeDrawerTaskId)) {
+      closeDrawer();
+    }
+    saveState();
+    renderBoard();
+
+    showToast(`Cleared ${doneTasks.length} done task${doneTasks.length > 1 ? 's' : ''} 🧹`, () => {
+      if (!undoBuffer) return;
+      undoBuffer.forEach((t) => {
+        delete state.deletedIds[t.id];
+        t.updatedAt = Date.now();
+      });
+      state.tasks.push(...undoBuffer);
+      undoBuffer = null;
+      saveState();
+      renderBoard();
+    });
+  }
+
+  // =======================================================
+  // Smooth Pointer Drag & Drop (Mouse + Mobile Touch)
+  // =======================================================
+  function attachPointerHandlers(cardEl, gripEl, taskId) {
+    let startX = 0;
+    let startY = 0;
+    let holdTimer = null;
+    let pointerId = null;
+    let moved = false;
+
+    const cleanupStart = () => {
+      if (holdTimer) {
+        clearTimeout(holdTimer);
+        holdTimer = null;
+      }
+      window.removeEventListener('pointermove', onPreMove);
+      window.removeEventListener('pointerup', onPreUp);
+      window.removeEventListener('pointercancel', onPreCancel);
+    };
+
+    const startDragNow = (clientX, clientY) => {
+      cleanupStart();
+      beginDrag(cardEl, taskId, clientX, clientY, pointerId);
+    };
+
+    const onPreMove = (e) => {
+      if (e.pointerId !== pointerId) return;
+      const dx = e.clientX - startX;
+      const dy = e.clientY - startY;
+      const dist = Math.hypot(dx, dy);
+
+      if (e.pointerType === 'mouse') {
+        if (dist > 6) {
+          moved = true;
+          startDragNow(e.clientX, e.clientY);
+        }
+      } else {
+        // On touch, if dragged from grip handle start right away; otherwise cancel hold if user is scrolling
+        if (e.target.closest('.card-grip') || dist > 10) {
+          if (holdTimer) {
+            clearTimeout(holdTimer);
+            holdTimer = null;
+          }
+          moved = true;
+        }
+      }
+    };
+
+    const onPreUp = (e) => {
+      if (e.pointerId !== pointerId) return;
+      cleanupStart();
+      if (!moved) {
+        openDrawer(taskId);
+      }
+    };
+
+    const onPreCancel = () => {
+      cleanupStart();
+    };
+
+    cardEl.addEventListener('pointerdown', (e) => {
+      // Ignore clicks on interactive buttons inside card
+      if (e.target.closest('button') && !e.target.closest('.card-grip')) return;
+      if (e.button !== 0 && e.pointerType === 'mouse') return;
+
+      pointerId = e.pointerId;
+      startX = e.clientX;
+      startY = e.clientY;
+      moved = false;
+
+      if (e.target.closest('.card-grip')) {
+        e.preventDefault();
+        startDragNow(e.clientX, e.clientY);
+        return;
+      }
+
+      if (e.pointerType !== 'mouse') {
+        // Long press (190ms) on touch starts drag cleanly without blocking scroll
+        holdTimer = setTimeout(() => {
+          moved = true;
+          if (navigator.vibrate) navigator.vibrate(15);
+          startDragNow(startX, startY);
+        }, 190);
+      }
+
+      window.addEventListener('pointermove', onPreMove);
+      window.addEventListener('pointerup', onPreUp);
+      window.addEventListener('pointercancel', onPreCancel);
+    });
+  }
+
+  function beginDrag(sourceCard, taskId, clientX, clientY, pointerId) {
+    const rect = sourceCard.getBoundingClientRect();
+    const clone = sourceCard.cloneNode(true);
+    clone.classList.add('drag-clone');
+    clone.style.width = rect.width + 'px';
+    clone.style.left = rect.left + 'px';
+    clone.style.top = rect.top + 'px';
+    document.body.appendChild(clone);
+
+    const placeholder = document.createElement('div');
+    placeholder.className = 'drop-placeholder';
+    placeholder.style.height = rect.height + 'px';
+
+    sourceCard.classList.add('is-dragging-source');
+
+    drag = {
+      taskId,
+      pointerId,
+      sourceCard,
+      clone,
+      placeholder,
+      offsetX: clientX - rect.left,
+      offsetY: clientY - rect.top,
+      targetCol: sourceCard.dataset.col,
+      targetIndex: null,
+      hoveredTabCol: null,
+    };
+
+    document.body.style.userSelect = 'none';
+    window.addEventListener('pointermove', onDragMove);
+    window.addEventListener('pointerup', onDragEnd);
+    window.addEventListener('pointercancel', onDragEnd);
+  }
+
+  function onDragMove(e) {
+    if (!drag || e.pointerId !== drag.pointerId) return;
+    e.preventDefault();
+
+    drag.clone.style.left = (e.clientX - drag.offsetX) + 'px';
+    drag.clone.style.top = (e.clientY - drag.offsetY) + 'px';
+
+    // Reset highlights
+    $$('.column').forEach((c) => c.classList.remove('drag-over'));
+    $$('.mobile-tab').forEach((t) => t.classList.remove('drag-over'));
+    drag.hoveredTabCol = null;
+
+    // 1. Check if hovering over a mobile column tab (so phone users can drag across columns!)
+    const hitEl = document.elementFromPoint(e.clientX, e.clientY);
+    const hitTab = hitEl && hitEl.closest('.mobile-tab');
+    if (hitTab) {
+      hitTab.classList.add('drag-over');
+      drag.hoveredTabCol = hitTab.dataset.col;
+      drag.targetCol = hitTab.dataset.col;
+      drag.targetIndex = null;
+      if (drag.placeholder.parentElement) drag.placeholder.remove();
+      return;
+    }
+
+    // 2. Check if hovering over a column
+    const hitCol = hitEl && hitEl.closest('.column');
+    if (hitCol) {
+      hitCol.classList.add('drag-over');
+      const colName = hitCol.dataset.col;
+      const colBody = $(`#col-${colName}`);
+      drag.targetCol = colName;
+
+      // Hide empty state temporarily if inserting
+      const empty = colBody.querySelector('.empty-state');
+      if (empty) empty.style.display = 'none';
+
+      const cards = Array.from(colBody.querySelectorAll('.task-card:not(.is-dragging-source)'));
+      let insertBeforeEl = null;
+      let idx = cards.length;
+
+      for (let i = 0; i < cards.length; i++) {
+        const r = cards[i].getBoundingClientRect();
+        if (e.clientY < r.top + r.height / 2) {
+          insertBeforeEl = cards[i];
+          idx = i;
+          break;
+        }
+      }
+
+      drag.targetIndex = idx;
+      if (insertBeforeEl) {
+        colBody.insertBefore(drag.placeholder, insertBeforeEl);
+      } else {
+        colBody.appendChild(drag.placeholder);
+      }
+    }
+  }
+
+  function onDragEnd(e) {
+    if (!drag || e.pointerId !== drag.pointerId) return;
+
+    window.removeEventListener('pointermove', onDragMove);
+    window.removeEventListener('pointerup', onDragEnd);
+    window.removeEventListener('pointercancel', onDragEnd);
+    document.body.style.userSelect = '';
+
+    $$('.column').forEach((c) => c.classList.remove('drag-over'));
+    $$('.mobile-tab').forEach((t) => t.classList.remove('drag-over'));
+
+    drag.clone.remove();
+    if (drag.placeholder.parentElement) drag.placeholder.remove();
+    drag.sourceCard.classList.remove('is-dragging-source');
+
+    const { taskId, targetCol, targetIndex, hoveredTabCol } = drag;
+    drag = null;
+
+    if (hoveredTabCol) {
+      moveTask(taskId, hoveredTabCol, null);
+    } else if (targetCol) {
+      moveTask(taskId, targetCol, targetIndex);
+    } else {
+      renderBoard();
+    }
+  }
+
+  // =======================================================
+  // Fast Quick-Add Modal (N -> Type -> Enter)
+  // =======================================================
+  function openQuickAdd(defaultCol = 'today') {
+    els.quickAddCol.value = defaultCol;
+    quickAddImportant = false;
+    els.quickAddStarBtn.textContent = '☆';
+    els.quickAddStarBtn.classList.remove('active');
+    els.quickAddInput.value = '';
+    els.quickAddBackdrop.classList.remove('hidden');
+    requestAnimationFrame(() => els.quickAddInput.focus());
+  }
+
+  function closeQuickAdd() {
+    els.quickAddBackdrop.classList.add('hidden');
+  }
+
+  // =======================================================
+  // Notion-Style Side Panel Drawer
+  // =======================================================
+  function openDrawer(taskId) {
+    const task = state.tasks.find((t) => t.id === taskId);
+    if (!task) return;
+    activeDrawerTaskId = taskId;
+    syncDrawerValues(task);
+    els.drawerBackdrop.classList.remove('hidden');
+    els.sideDrawer.classList.add('open');
+    els.sideDrawer.setAttribute('aria-hidden', 'false');
+  }
+
+  function closeDrawer() {
+    activeDrawerTaskId = null;
+    els.sideDrawer.classList.remove('open');
+    els.sideDrawer.setAttribute('aria-hidden', 'true');
+    els.drawerBackdrop.classList.add('hidden');
+  }
+
+  function syncDrawerValues(task) {
+    els.drawerTitle.value = task.title;
+    els.drawerNotes.value = task.notes || '';
+    els.drawerDueDate.value = task.dueDate || '';
+
+    els.drawerStarBtn.classList.toggle('active', task.important);
+    els.drawerStarIcon.textContent = task.important ? '★' : '☆';
+    els.drawerStarLabel.textContent = task.important ? 'Important (Top)' : 'Mark Important';
+
+    $$('#drawerColPills .prop-pill').forEach((btn) => {
+      btn.classList.toggle('active', btn.dataset.col === task.column);
+    });
+    $$('#drawerTagPills .prop-pill').forEach((btn) => {
+      btn.classList.toggle('active', btn.dataset.tag === task.tag);
+    });
+
+    if (focusTimer.taskId === task.id) {
+      els.drawerFocusBtn.textContent = `⏱ Focusing (${formatTimeMMSS(focusTimer.remainingSec)})`;
+    } else if (task.column === 'today') {
+      els.drawerFocusBtn.textContent = '▶ Start 25m Focus Session';
+    } else {
+      els.drawerFocusBtn.textContent = '☀️ Move to Today & Start 25m Focus';
+    }
+  }
+
+  function flashSavedHint() {
+    els.drawerSavedHint.textContent = 'Saving...';
+    setTimeout(() => {
+      if (els.drawerSavedHint) els.drawerSavedHint.textContent = 'Saved on device ✓';
+    }, 260);
+  }
+
+  // =======================================================
+  // 25-Minute Focus Timer + Soft Web Audio Chime
+  // =======================================================
+  function playGentleChime(notes = [523.25, 659.25, 783.99]) {
+    try {
+      const AudioCtx = window.AudioContext || window.webkitAudioContext;
+      if (!AudioCtx) return;
+      const ctx = new AudioCtx();
+      notes.forEach((freq, i) => {
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'sine';
+        osc.frequency.value = freq;
+        const start = ctx.currentTime + i * 0.14;
+        gain.gain.setValueAtTime(0.001, start);
+        gain.gain.exponentialRampToValueAtTime(0.08, start + 0.03);
+        gain.gain.exponentialRampToValueAtTime(0.001, start + 0.45);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(start);
+        osc.stop(start + 0.48);
+      });
+    } catch (_) {}
+  }
+
+  function startFocusTimer(taskId) {
+    const task = state.tasks.find((t) => t.id === taskId);
+    if (!task) return;
+
+    if (focusTimer.intervalId) clearInterval(focusTimer.intervalId);
+
+    focusTimer.taskId = taskId;
+    focusTimer.remainingSec = FOCUS_DURATION_SEC;
+    focusTimer.running = true;
+
+    focusTimer.intervalId = setInterval(() => {
+      if (!focusTimer.running) return;
+      focusTimer.remainingSec -= 1;
+
+      if (focusTimer.remainingSec <= 0) {
+        clearInterval(focusTimer.intervalId);
+        focusTimer.intervalId = null;
+        focusTimer.running = false;
+        const finishedId = focusTimer.taskId;
+        focusTimer.taskId = null;
+        updateFocusUI();
+        renderBoard();
+        playGentleChime([523.25, 659.25, 783.99, 1046.5]);
+        showToast('25m Focus Complete! 🎉', () => {
+          toggleTaskDone(finishedId);
+        }, 'Mark Done ✓');
+        return;
+      }
+
+      updateFocusUI();
+      // Update card button countdown if visible
+      const cardBtn = document.querySelector(`.task-card[data-id="${focusTimer.taskId}"] .card-focus-btn`);
+      if (cardBtn) {
+        cardBtn.textContent = `⏸ ${formatTimeMMSS(focusTimer.remainingSec)}`;
+      }
+      if (activeDrawerTaskId === focusTimer.taskId) {
+        els.drawerFocusBtn.textContent = `⏱ Focusing (${formatTimeMMSS(focusTimer.remainingSec)})`;
+      }
+    }, 1000);
+
+    updateFocusUI();
+    renderBoard();
+    showToast('25m focus session started ⏱️');
+  }
+
+  function toggleFocusPause() {
+    if (!focusTimer.taskId) return;
+    focusTimer.running = !focusTimer.running;
+    updateFocusUI();
+    renderBoard();
+  }
+
+  function stopFocusTimer() {
+    if (focusTimer.intervalId) clearInterval(focusTimer.intervalId);
+    focusTimer.intervalId = null;
+    focusTimer.taskId = null;
+    focusTimer.running = false;
+    focusTimer.remainingSec = FOCUS_DURATION_SEC;
+    updateFocusUI();
+    renderBoard();
+  }
+
+  function updateFocusUI() {
+    if (!focusTimer.taskId) {
+      els.focusPill.classList.add('hidden');
+      document.title = 'Lumi — Student Daily Board';
+      return;
+    }
+    const task = state.tasks.find((t) => t.id === focusTimer.taskId);
+    if (!task) {
+      stopFocusTimer();
+      return;
+    }
+
+    els.focusPill.classList.remove('hidden');
+    els.focusPill.classList.toggle('paused', !focusTimer.running);
+    const formatted = formatTimeMMSS(focusTimer.remainingSec);
+    els.focusPillTime.textContent = formatted;
+    els.focusPillTask.textContent = task.title;
+    els.focusPillToggleIcon.textContent = focusTimer.running ? '⏸' : '▶';
+    document.title = `${formatted} • ${task.title} — Lumi`;
+  }
+
+  // =======================================================
+  // Celebration Confetti Animation
+  // =======================================================
+  function triggerCelebration(originEl = null) {
+    const msg = WIN_MESSAGES[Math.floor(Math.random() * WIN_MESSAGES.length)];
+    showToast(msg);
+    playGentleChime([587.33, 880]);
+
+    const canvas = els.confettiCanvas;
+    const ctx = canvas.getContext('2d');
+    const dpr = window.devicePixelRatio || 1;
+    canvas.width = window.innerWidth * dpr;
+    canvas.height = window.innerHeight * dpr;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+    let cx = window.innerWidth / 2;
+    let cy = window.innerHeight * 0.35;
+    if (originEl && originEl.getBoundingClientRect) {
+      const r = originEl.getBoundingClientRect();
+      cx = r.left + r.width / 2;
+      cy = r.top + r.height / 2;
+    }
+
+    const colors = ['#A78BFA', '#F472B6', '#34D399', '#FBBF24', '#60A5FA', '#FB7185'];
+    const particles = Array.from({ length: 42 }, () => {
+      const angle = Math.random() * Math.PI * 2;
+      const speed = 3 + Math.random() * 6.5;
+      return {
+        x: cx,
+        y: cy,
+        vx: Math.cos(angle) * speed,
+        vy: Math.sin(angle) * speed - 3.5,
+        size: 4 + Math.random() * 5,
+        color: colors[Math.floor(Math.random() * colors.length)],
+        rotation: Math.random() * Math.PI * 2,
+        rotSpeed: (Math.random() - 0.5) * 0.25,
+        alpha: 1,
+        isCircle: Math.random() > 0.55,
+      };
+    });
+
+    let frame = 0;
+    function tick() {
+      frame += 1;
+      ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+
+      let alive = false;
+      particles.forEach((p) => {
+        p.x += p.vx;
+        p.y += p.vy;
+        p.vy += 0.22; // gentle gravity
+        p.vx *= 0.985;
+        p.rotation += p.rotSpeed;
+        if (frame > 28) p.alpha -= 0.032;
+
+        if (p.alpha > 0.02) {
+          alive = true;
+          ctx.save();
+          ctx.globalAlpha = Math.max(0, p.alpha);
+          ctx.translate(p.x, p.y);
+          ctx.rotate(p.rotation);
+          ctx.fillStyle = p.color;
+          if (p.isCircle) {
+            ctx.beginPath();
+            ctx.arc(0, 0, p.size * 0.55, 0, Math.PI * 2);
+            ctx.fill();
+          } else {
+            ctx.fillRect(-p.size / 2, -p.size / 3, p.size, p.size * 0.66);
+          }
+          ctx.restore();
+        }
+      });
+
+      if (alive && frame < 90) {
+        requestAnimationFrame(tick);
+      } else {
+        ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+      }
+    }
+
+    requestAnimationFrame(tick);
+  }
+
+  // =======================================================
+  // Toast Notifications
+  // =======================================================
+  function showToast(message, actionCb = null, actionLabel = 'Undo') {
+    els.toastContainer.innerHTML = '';
+    const toast = document.createElement('div');
+    toast.className = 'toast';
+    const span = document.createElement('span');
+    span.textContent = message;
+    toast.appendChild(span);
+
+    if (actionCb) {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'toast-undo';
+      btn.textContent = actionLabel;
+      btn.addEventListener('click', () => {
+        toast.remove();
+        actionCb();
+      });
+      toast.appendChild(btn);
+    }
+
+    els.toastContainer.appendChild(toast);
+    setTimeout(() => {
+      if (toast.parentElement) toast.remove();
+    }, actionCb ? 5500 : 2800);
+  }
+
+  // =======================================================
+  // Export & Import JSON Backup
+  // =======================================================
+  function exportBackup() {
+    const payload = {
+      app: 'Lumi Student Board',
+      version: 1,
+      exportedAt: new Date().toISOString(),
+      theme: state.theme,
+      tasks: state.tasks,
+    };
+    const jsonStr = JSON.stringify(payload, null, 2);
+    const filename = `lumi-board-backup-${todayISO()}.json`;
+    if (window.LumiAndroid && typeof window.LumiAndroid.exportJson === 'function') {
+      window.LumiAndroid.exportJson(filename, jsonStr);
+      return;
+    }
+    const blob = new Blob([jsonStr], { type: 'application/json' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = filename;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    URL.revokeObjectURL(url);
+    showToast('Backup downloaded ⬇️');
+  }
+
+  function handleImportFile(file) {
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = () => {
+      try {
+        const parsed = JSON.parse(String(reader.result));
+        const rawTasks = Array.isArray(parsed) ? parsed : parsed.tasks;
+        if (!Array.isArray(rawTasks)) throw new Error('Invalid format');
+
+        state.tasks = rawTasks.map((t, idx) => ({
+          id: String(t.id || uid()),
+          title: String(t.title || 'Untitled task'),
+          column: ['later', 'week', 'today', 'done'].includes(t.column) ? t.column : 'today',
+          tag: TAG_META[t.tag] ? t.tag : 'other',
+          important: Boolean(t.important),
+          notes: String(t.notes || ''),
+          dueDate: String(t.dueDate || ''),
+          order: typeof t.order === 'number' ? t.order : (idx + 1) * 100,
+          createdAt: typeof t.createdAt === 'number' ? t.createdAt : Date.now(),
+          updatedAt: Date.now(),
+        }));
+
+        if (parsed.theme === 'dark' || parsed.theme === 'light') {
+          state.theme = parsed.theme;
+          applyTheme();
+        }
+        saveState();
+        renderBoard();
+        showToast(`Imported ${state.tasks.length} tasks ✨`);
+      } catch (err) {
+        showToast('Oops — that file is not a valid Lumi backup');
+      }
+    };
+    reader.readAsText(file);
+  }
+
+  
+  function scheduleCloudPush() {}
+  async function pushOrMergeCloud() {}
+  function updateSyncUI() {}
+  function startSyncPolling() {}
+
+  // =======================================================
+  // Daily Date Rollover Check
+  // =======================================================
+  function checkDayRollover() {
+    const currentDay = todayISO();
+    if (lastRenderedDay && currentDay !== lastRenderedDay) {
+      lastRenderedDay = currentDay;
+      renderBoard();
+    } else {
+      lastRenderedDay = currentDay;
+    }
+  }
+
+  // =======================================================
+  // PWA Install & Service Worker
+  // =======================================================
+  function setupPWA() {
+    if (els.installModalClose) {
+      els.installModalClose.addEventListener('click', () => {
+        els.installModalBackdrop.classList.add('hidden');
+      });
+    }
+  }
+
+  // =======================================================
+  // Event Wiring
+  // =======================================================
+  function bindEvents() {
+    els.themeToggleBtn.addEventListener('click', toggleTheme);
+
+    // Search
+    els.searchInput.addEventListener('input', () => {
+      filters.search = els.searchInput.value;
+      const hasVal = filters.search.length > 0;
+      els.searchClearBtn.classList.toggle('hidden', !hasVal);
+      els.searchKbd.classList.toggle('hidden', hasVal);
+      renderBoard();
+    });
+    els.searchClearBtn.addEventListener('click', () => {
+      els.searchInput.value = '';
+      filters.search = '';
+      els.searchClearBtn.classList.add('hidden');
+      els.searchKbd.classList.remove('hidden');
+      renderBoard();
+    });
+
+    // Tag filters
+    els.tagFilters.addEventListener('click', (e) => {
+      const btn = e.target.closest('.filter-pill');
+      if (!btn) return;
+      if (btn.id === 'starFilterBtn') {
+        filters.starredOnly = !filters.starredOnly;
+        btn.classList.toggle('active', filters.starredOnly);
+        renderBoard();
+        return;
+      }
+      const tag = btn.dataset.tag;
+      if (!tag) return;
+      filters.tag = tag;
+      $$('#tagFilters .filter-pill[data-tag]').forEach((p) => {
+        p.classList.toggle('active', p.dataset.tag === tag);
+      });
+      renderBoard();
+    });
+
+    // Toolbar actions
+    els.clearDoneBtn.addEventListener('click', clearDoneTasks);
+    els.exportBtn.addEventListener('click', exportBackup);
+    els.importBtn.addEventListener('click', () => els.importFileInput.click());
+    els.importFileInput.addEventListener('change', (e) => {
+      handleImportFile(e.target.files[0]);
+      e.target.value = '';
+    });
+    els.printWallBtn.addEventListener('click', () => {
+      updateDateLabels();
+      if (window.LumiAndroid && typeof window.LumiAndroid.printPage === 'function') {
+        window.LumiAndroid.printPage();
+      } else {
+        window.print();
+      }
+    });
+
+    // Mobile Tabs
+    els.mobileTabs.addEventListener('click', (e) => {
+      const tab = e.target.closest('.mobile-tab');
+      if (!tab) return;
+      state.activeMobileCol = tab.dataset.col;
+      saveState();
+      renderBoard();
+    });
+
+    // Column "+ Add task" buttons
+    $$('.column-add-btn').forEach((btn) => {
+      btn.addEventListener('click', () => openQuickAdd(btn.dataset.col));
+    });
+
+    // Quick-Add Modal
+    els.quickAddOpenBtn.addEventListener('click', () => {
+      const defaultCol = window.innerWidth <= 720 ? state.activeMobileCol : 'today';
+      openQuickAdd(defaultCol);
+    });
+    els.quickAddBackdrop.addEventListener('click', (e) => {
+      if (e.target === els.quickAddBackdrop) closeQuickAdd();
+    });
+    els.quickAddStarBtn.addEventListener('click', () => {
+      quickAddImportant = !quickAddImportant;
+      els.quickAddStarBtn.textContent = quickAddImportant ? '★' : '☆';
+      els.quickAddStarBtn.classList.toggle('active', quickAddImportant);
+    });
+    els.quickAddTags.addEventListener('click', (e) => {
+      const chip = e.target.closest('.qa-chip');
+      if (!chip) return;
+      quickAddTag = chip.dataset.tag;
+      $$('#quickAddTags .qa-chip').forEach((c) => c.classList.toggle('active', c === chip));
+    });
+    els.quickAddForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const title = els.quickAddInput.value;
+      if (!title.trim()) return;
+      addTask({
+        title,
+        column: els.quickAddCol.value,
+        tag: quickAddTag,
+        important: quickAddImportant,
+      });
+      closeQuickAdd();
+    });
+
+    // Focus Pill Controls
+    els.focusPillToggle.addEventListener('click', toggleFocusPause);
+    els.focusPillStop.addEventListener('click', stopFocusTimer);
+    els.focusPillComplete.addEventListener('click', () => {
+      if (focusTimer.taskId) {
+        toggleTaskDone(focusTimer.taskId, els.focusPillComplete);
+      }
+    });
+
+    // Side Drawer Controls
+    els.drawerBackdrop.addEventListener('click', closeDrawer);
+    els.drawerCloseBtn.addEventListener('click', closeDrawer);
+    els.drawerDoneBtn.addEventListener('click', closeDrawer);
+
+    els.drawerTitle.addEventListener('input', () => {
+      const task = state.tasks.find((t) => t.id === activeDrawerTaskId);
+      if (!task) return;
+      task.title = els.drawerTitle.value || 'Untitled task';
+      task.updatedAt = Date.now();
+      saveState();
+      renderBoard();
+      flashSavedHint();
+    });
+
+    els.drawerNotes.addEventListener('input', () => {
+      const task = state.tasks.find((t) => t.id === activeDrawerTaskId);
+      if (!task) return;
+      task.notes = els.drawerNotes.value;
+      task.updatedAt = Date.now();
+      saveState();
+      renderBoard();
+      flashSavedHint();
+    });
+
+    els.drawerStarBtn.addEventListener('click', () => {
+      if (activeDrawerTaskId) {
+        toggleTaskImportant(activeDrawerTaskId);
+        flashSavedHint();
+      }
+    });
+
+    els.drawerColPills.addEventListener('click', (e) => {
+      const btn = e.target.closest('.prop-pill');
+      if (!btn || !activeDrawerTaskId) return;
+      moveTask(activeDrawerTaskId, btn.dataset.col, null);
+      flashSavedHint();
+    });
+
+    els.drawerTagPills.addEventListener('click', (e) => {
+      const btn = e.target.closest('.prop-pill');
+      if (!btn || !activeDrawerTaskId) return;
+      const task = state.tasks.find((t) => t.id === activeDrawerTaskId);
+      if (!task) return;
+      task.tag = btn.dataset.tag;
+      task.updatedAt = Date.now();
+      saveState();
+      renderBoard();
+      syncDrawerValues(task);
+      flashSavedHint();
+    });
+
+    els.drawerDueDate.addEventListener('change', () => {
+      const task = state.tasks.find((t) => t.id === activeDrawerTaskId);
+      if (!task) return;
+      task.dueDate = els.drawerDueDate.value;
+      task.updatedAt = Date.now();
+      saveState();
+      renderBoard();
+      flashSavedHint();
+    });
+
+    $$('.date-chip').forEach((chip) => {
+      chip.addEventListener('click', () => {
+        const task = state.tasks.find((t) => t.id === activeDrawerTaskId);
+        if (!task) return;
+        const p = chip.dataset.preset;
+        task.dueDate = p === 'today' ? todayISO() : p === 'tomorrow' ? tomorrowISO() : '';
+        task.updatedAt = Date.now();
+        els.drawerDueDate.value = task.dueDate;
+        saveState();
+        renderBoard();
+        flashSavedHint();
+      });
+    });
+
+    els.drawerFocusBtn.addEventListener('click', () => {
+      const task = state.tasks.find((t) => t.id === activeDrawerTaskId);
+      if (!task) return;
+      if (task.column !== 'today') {
+        moveTask(task.id, 'today', null);
+      }
+      if (focusTimer.taskId === task.id) {
+        toggleFocusPause();
+      } else {
+        startFocusTimer(task.id);
+      }
+      syncDrawerValues(task);
+    });
+
+    els.drawerDuplicateBtn.addEventListener('click', () => {
+      const task = state.tasks.find((t) => t.id === activeDrawerTaskId);
+      if (!task) return;
+      const copy = addTask({
+        title: task.title + ' (copy)',
+        column: task.column,
+        tag: task.tag,
+        important: task.important,
+        notes: task.notes,
+        dueDate: task.dueDate,
+      });
+      if (copy) openDrawer(copy.id);
+      showToast('Task duplicated 📋');
+    });
+
+    els.drawerDeleteBtn.addEventListener('click', () => {
+      if (activeDrawerTaskId) deleteTask(activeDrawerTaskId);
+    });
+
+    // Date rollover when returning to tab or coming online
+    document.addEventListener('visibilitychange', () => {
+      if (document.visibilityState === 'visible') {
+        checkDayRollover();
+        if (state.syncCode) pushOrMergeCloud({ silent: true });
+      }
+    });
+    window.addEventListener('focus', () => {
+      checkDayRollover();
+      if (state.syncCode) pushOrMergeCloud({ silent: true });
+    });
+    window.addEventListener('online', () => {
+      if (state.syncCode) pushOrMergeCloud({ silent: true });
+    });
+
+    // Keyboard shortcuts: N -> Quick Add, / -> Search, Esc -> Close overlays
+    document.addEventListener('keydown', (e) => {
+      const tag = document.activeElement && document.activeElement.tagName;
+      const isTyping = tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT';
+
+      if (e.key === 'Escape') {
+        if (!els.quickAddBackdrop.classList.contains('hidden')) {
+          closeQuickAdd();
+          return;
+        }
+        if (activeDrawerTaskId) {
+          closeDrawer();
+          return;
+        }
+                if (!els.installModalBackdrop.classList.contains('hidden')) {
+          els.installModalBackdrop.classList.add('hidden');
+          return;
+        }
+        if (document.activeElement === els.searchInput) {
+          els.searchInput.blur();
+        }
+        return;
+      }
+
+      if (isTyping) return;
+
+      if ((e.key === 'n' || e.key === 'N') && !e.metaKey && !e.ctrlKey && !e.altKey) {
+        e.preventDefault();
+        const defaultCol = window.innerWidth <= 720 ? state.activeMobileCol : 'today';
+        openQuickAdd(defaultCol);
+      } else if (e.key === '/' && !e.metaKey && !e.ctrlKey) {
+        e.preventDefault();
+        els.searchInput.focus();
+      }
+    });
+  }
+
+  // =======================================================
+  // Boot
+  // =======================================================
+  loadState();
+  lastRenderedDay = todayISO();
+  applyTheme();
+  bindEvents();
+  setupPWA();
+  renderBoard();
+  updateSyncUI();
+  if (state.syncCode) {
+    pushOrMergeCloud({ silent: true });
+    startSyncPolling();
+  }
+  setInterval(checkDayRollover, 30000);
+})();
+
+  </script>
+</body>
+</html>
