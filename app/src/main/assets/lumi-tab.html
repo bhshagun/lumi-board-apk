@@ -751,15 +751,16 @@ html[data-theme='dark'] .mobile-tab.active {
    ========================================================= */
 .board-container {
   max-width: 1520px;
+  width: 100%;
   margin: 0 auto;
-  padding: 2px 28px 44px;
+  padding: 2px 28px 20px;
 }
 
 .board-grid {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 16px;
-  align-items: start;
+  align-items: stretch;
 }
 
 .column {
@@ -769,7 +770,7 @@ html[data-theme='dark'] .mobile-tab.active {
   border: 1px solid var(--border-soft);
   border-radius: var(--radius-lg);
   padding: 15px 12px 12px;
-  min-height: 500px;
+  min-height: 0;
   display: flex;
   flex-direction: column;
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
@@ -791,7 +792,8 @@ html[data-theme='dark'] .mobile-tab.active {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 2px 6px 14px;
+  padding: 2px 6px 12px;
+  flex-shrink: 0;
 }
 
 .column-title-group {
@@ -825,14 +827,34 @@ html[data-theme='dark'] .column-count {
 
 .column-body {
   flex: 1;
+  min-height: 80px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
   display: flex;
   flex-direction: column;
   gap: 10px;
-  min-height: 120px;
-  padding-bottom: 6px;
+  padding: 2px 4px 6px 2px;
+}
+
+.column-body::-webkit-scrollbar {
+  width: 5px;
+}
+
+.column-body::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.column-body::-webkit-scrollbar-thumb {
+  background: rgba(167, 139, 250, 0.24);
+  border-radius: 999px;
+}
+
+.column-body::-webkit-scrollbar-thumb:hover {
+  background: rgba(167, 139, 250, 0.45);
 }
 
 .column-add-btn {
+  flex-shrink: 0;
   margin-top: 8px;
   width: 100%;
   padding: 9px 12px;
@@ -1740,14 +1762,41 @@ html[data-theme='dark'] .toast {
 }
 
 /* =========================================================
-   Responsive (Phone & Tablet)
+   Responsive (Laptop/Tablet Fixed Cube Scroll & Phone Tabs)
    ========================================================= */
-@media (max-width: 1060px) {
+@media (min-width: 721px) {
+  html, body {
+    height: 100dvh;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+  }
+  .app-header, .toolbar {
+    width: 100%;
+    flex-shrink: 0;
+  }
+  .board-container {
+    flex: 1;
+    min-height: 0;
+    overflow: hidden;
+  }
+  .board-grid {
+    height: 100%;
+  }
+  .column {
+    height: 100%;
+  }
+}
+
+@media (max-width: 820px) and (min-width: 721px) {
   .board-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
+  .board-container {
+    overflow-y: auto;
+  }
   .column {
-    min-height: 360px;
+    height: 420px;
   }
 }
 
@@ -1814,6 +1863,9 @@ html[data-theme='dark'] .toast {
   }
 
   html, body {
+    height: auto !important;
+    overflow: visible !important;
+    display: block !important;
     background: #FFFFFF !important;
     color: #111111 !important;
     -webkit-print-color-adjust: exact !important;
@@ -1851,16 +1903,20 @@ html[data-theme='dark'] .toast {
   .board-container {
     padding: 0 !important;
     max-width: none !important;
+    overflow: visible !important;
+    height: auto !important;
   }
 
   .board-grid {
     display: grid !important;
     grid-template-columns: repeat(4, 1fr) !important;
     gap: 10px !important;
+    height: auto !important;
   }
 
   .column {
     display: flex !important;
+    height: auto !important;
     min-height: 0 !important;
     background: #F8F8F7 !important;
     border: 1px solid #E2E0DC !important;
@@ -1868,6 +1924,10 @@ html[data-theme='dark'] .toast {
     padding: 8px !important;
     box-shadow: none !important;
     break-inside: avoid;
+  }
+
+  .column-body {
+    overflow: visible !important;
   }
 
   .column-title {
@@ -3824,7 +3884,45 @@ html[data-theme='dark'] .toast {
   // =======================================================
   // Boot
   // =======================================================
+
+  const TAB_USER_TASKS = [
+    { title: 'Complete Ethics Questions', column: 'week', tag: 'study', order: 100 },
+    { title: 'Find Out What Do With 3k', column: 'week', tag: 'study', order: 200 },
+    { title: 'Do 10k Steps', column: 'today', tag: 'personal', order: 100 },
+    { title: '2 boiled eggs, Half cucumber, 1 glass toned milk (250 ml)', column: 'today', tag: 'personal', order: 200 },
+    { title: 'Tofu-cucumber chaat: 100 g tofu cubes, ½ cucumber chopped, 100 g yogurt, with lemon, salt, black pepper, and chaat masala', column: 'today', tag: 'personal', order: 300 },
+    { title: '3/4 cup of cooked rice, 150-gram tofu, stir fried in 1 tablespoon ghee, half cucumber salad.', column: 'today', tag: 'personal', order: 400 },
+    { title: '½ cup cooked rice, 150 g yogurt as cucumber raita, extra cucumber on the side', column: 'today', tag: 'personal', order: 500 }
+  ];
+
+  function ensureTabUserTasksOnce(alreadySeeded) {
+    if (alreadySeeded) return false;
+    const existingTitles = new Set(state.tasks.map((t) => t.title.trim()));
+    const now = Date.now();
+    let added = false;
+    TAB_USER_TASKS.forEach((item, idx) => {
+      if (!existingTitles.has(item.title)) {
+        state.tasks.push({
+          id: uid(),
+          title: item.title,
+          column: item.column,
+          tag: item.tag,
+          important: false,
+          notes: '',
+          dueDate: '',
+          order: item.order,
+          createdAt: now + idx,
+          updatedAt: now + idx,
+        });
+        added = true;
+      }
+    });
+    state.seededTabTasksV1 = true;
+    return added;
+  }
+
   loadState();
+  try { const raw = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}'); if (ensureTabUserTasksOnce(Boolean(raw.seededTabTasksV1))) { saveState({ sync: false, markEdited: true }); } } catch (_) { if (ensureTabUserTasksOnce(false)) saveState({ sync: false, markEdited: true }); }
   lastRenderedDay = todayISO();
   applyTheme();
   bindEvents();
