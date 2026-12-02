@@ -1981,6 +1981,55 @@ html[data-theme='dark'] .toast {
   .tag-other { background: #FEF3C7 !important; color: #92400E !important; }
 }
 
+
+/* Tab APK: 2-Second Tap-and-Hold Delete Task UI */
+.task-card {
+  -webkit-touch-callout: none;
+  -webkit-user-select: none;
+}
+.card-grip {
+  opacity: 0.78;
+  padding: 4px 6px;
+}
+.task-card.is-holding {
+  transform: scale(0.985);
+  border-color: rgba(244, 63, 94, 0.55);
+  box-shadow: 0 0 0 3px rgba(244, 63, 94, 0.18);
+  transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+}
+.card-hold-delete-bar {
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px solid var(--border-soft);
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  animation: popIn 0.18s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.btn-hold-delete {
+  flex: 1;
+  border: none;
+  background: linear-gradient(135deg, #EF4444 0%, #E11D48 100%);
+  color: #FFFFFF;
+  font-size: 0.8rem;
+  font-weight: 700;
+  padding: 8px 12px;
+  border-radius: 999px;
+  cursor: pointer;
+  box-shadow: 0 4px 14px rgba(225, 29, 72, 0.35);
+}
+.btn-hold-cancel {
+  border: 1px solid var(--border-strong);
+  background: var(--bg-input);
+  color: var(--text-muted);
+  font-size: 0.78rem;
+  font-weight: 600;
+  padding: 8px 12px;
+  border-radius: 999px;
+  cursor: pointer;
+}
+
   </style>
 </head>
 <body>
@@ -3016,18 +3065,62 @@ html[data-theme='dark'] .toast {
   // =======================================================
   // Smooth Pointer Drag & Drop (Mouse + Mobile Touch)
   // =======================================================
+  let deletePromptTaskId = null;
+
+  function showCardDeleteButton(cardEl, taskId) {
+    // Clear any previously open delete prompt
+    $$('.card-hold-delete-bar').forEach((b) => b.remove());
+    deletePromptTaskId = taskId;
+
+    const bar = document.createElement('div');
+    bar.className = 'card-hold-delete-bar';
+
+    const cancelBtn = document.createElement('button');
+    cancelBtn.type = 'button';
+    cancelBtn.className = 'btn-hold-cancel';
+    cancelBtn.textContent = 'Cancel';
+    cancelBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      deletePromptTaskId = null;
+      bar.remove();
+    });
+
+    const delBtn = document.createElement('button');
+    delBtn.type = 'button';
+    delBtn.className = 'btn-hold-delete';
+    delBtn.textContent = '🗑️ Delete Task';
+    delBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      deletePromptTaskId = null;
+      deleteTask(taskId);
+    });
+
+    bar.appendChild(cancelBtn);
+    bar.appendChild(delBtn);
+    cardEl.appendChild(bar);
+  }
+
   function attachPointerHandlers(cardEl, gripEl, taskId) {
     let startX = 0;
     let startY = 0;
-    let holdTimer = null;
+    let prepTimer = null;
+    let deleteTimer = null;
     let pointerId = null;
     let moved = false;
+    let holdTriggered = false;
+
+    cardEl.addEventListener('contextmenu', (e) => e.preventDefault());
 
     const cleanupStart = () => {
-      if (holdTimer) {
-        clearTimeout(holdTimer);
-        holdTimer = null;
+      if (prepTimer) {
+        clearTimeout(prepTimer);
+        prepTimer = null;
       }
+      if (deleteTimer) {
+        clearTimeout(deleteTimer);
+        deleteTimer = null;
+      }
+      cardEl.classList.remove('is-holding');
       window.removeEventListener('pointermove', onPreMove);
       window.removeEventListener('pointerup', onPreUp);
       window.removeEventListener('pointercancel', onPreCancel);
@@ -3050,21 +3143,19 @@ html[data-theme='dark'] .toast {
           startDragNow(e.clientX, e.clientY);
         }
       } else {
-        // On touch, if dragged from grip handle start right away; otherwise cancel hold if user is scrolling
-        if (e.target.closest('.card-grip') || dist > 10) {
-          if (holdTimer) {
-            clearTimeout(holdTimer);
-            holdTimer = null;
-          }
+        if (dist > 12) {
           moved = true;
+          cleanupStart();
         }
       }
     };
 
     const onPreUp = (e) => {
       if (e.pointerId !== pointerId) return;
+      const wasHold = holdTriggered;
+      const wasMoved = moved;
       cleanupStart();
-      if (!moved) {
+      if (!wasMoved && !wasHold && !e.target.closest('.card-hold-delete-bar')) {
         openDrawer(taskId);
       }
     };
@@ -3074,7 +3165,6 @@ html[data-theme='dark'] .toast {
     };
 
     cardEl.addEventListener('pointerdown', (e) => {
-      // Ignore clicks on interactive buttons inside card
       if (e.target.closest('button') && !e.target.closest('.card-grip')) return;
       if (e.button !== 0 && e.pointerType === 'mouse') return;
 
@@ -3082,6 +3172,7 @@ html[data-theme='dark'] .toast {
       startX = e.clientX;
       startY = e.clientY;
       moved = false;
+      holdTriggered = false;
 
       if (e.target.closest('.card-grip')) {
         e.preventDefault();
@@ -3089,14 +3180,20 @@ html[data-theme='dark'] .toast {
         return;
       }
 
-      if (e.pointerType !== 'mouse') {
-        // Long press (190ms) on touch starts drag cleanly without blocking scroll
-        holdTimer = setTimeout(() => {
-          moved = true;
-          if (navigator.vibrate) navigator.vibrate(15);
-          startDragNow(startX, startY);
-        }, 190);
-      }
+      // Show gentle visual hold feedback after 450ms
+      prepTimer = setTimeout(() => {
+        if (!moved) cardEl.classList.add('is-holding');
+      }, 450);
+
+      // Reveal Delete Task button after holding > 2 seconds (2050ms)
+      deleteTimer = setTimeout(() => {
+        if (!moved) {
+          holdTriggered = true;
+          cardEl.classList.remove('is-holding');
+          if (navigator.vibrate) navigator.vibrate(25);
+          showCardDeleteButton(cardEl, taskId);
+        }
+      }, 2050);
 
       window.addEventListener('pointermove', onPreMove);
       window.addEventListener('pointerup', onPreUp);
