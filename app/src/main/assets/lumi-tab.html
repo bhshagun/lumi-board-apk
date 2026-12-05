@@ -273,11 +273,92 @@ html[data-theme='dark'] .brand-name {
   border: 1px solid rgba(167, 139, 250, 0.28);
 }
 
+.date-nav-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 4px;
+  flex-wrap: wrap;
+}
+
 .brand-date {
-  margin: 4px 0 0;
+  margin: 0;
   font-size: 0.78rem;
   color: var(--text-muted);
-  font-weight: 500;
+  font-weight: 600;
+}
+
+.date-nav-btn {
+  border: 1px solid var(--border-soft);
+  background: var(--bg-glass);
+  color: var(--text-muted);
+  font-size: 0.71rem;
+  font-weight: 700;
+  padding: 2px 9px;
+  border-radius: var(--radius-pill);
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.date-nav-btn:hover {
+  background: var(--bg-hover);
+  color: var(--text-main);
+  border-color: var(--border-strong);
+}
+
+.date-today-pill {
+  background: var(--accent-soft);
+  color: var(--accent-text);
+  border-color: rgba(167, 139, 250, 0.35);
+}
+
+.today-history-banner {
+  flex-shrink: 0;
+  margin: 0 2px 10px;
+  padding: 7px 11px;
+  border-radius: 12px;
+  background: var(--accent-soft);
+  color: var(--accent-text);
+  border: 1px solid rgba(167, 139, 250, 0.3);
+  font-size: 0.76rem;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.history-banner-btn {
+  border: none;
+  background: var(--accent);
+  color: #FFFFFF;
+  font-size: 0.7rem;
+  font-weight: 700;
+  padding: 3px 9px;
+  border-radius: var(--radius-pill);
+  cursor: pointer;
+}
+
+.task-card.is-history {
+  cursor: default;
+  opacity: 0.92;
+}
+
+.btn-restore-today {
+  border: 1px solid rgba(167, 139, 250, 0.35);
+  background: var(--accent-soft);
+  color: var(--accent-text);
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: var(--radius-pill);
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.btn-restore-today:hover {
+  background: var(--accent);
+  color: #FFFFFF;
 }
 
 .header-actions {
@@ -1981,7 +2062,6 @@ html[data-theme='dark'] .toast {
   .tag-other { background: #FEF3C7 !important; color: #92400E !important; }
 }
 
-
 /* Tab APK: 2-Second Tap-and-Hold Delete Task UI */
 .task-card {
   -webkit-touch-callout: none;
@@ -2058,7 +2138,12 @@ html[data-theme='dark'] .toast {
           <div class="brand-title-row">
             <h1 class="brand-name">lumi</h1>
           </div>
-          <p class="brand-date" id="headerDate"></p>
+          <div class="date-nav-row">
+            <button type="button" class="date-nav-btn" id="prevDayBtn" title="View previous day's Today tasks">◀ Previous</button>
+            <p class="brand-date" id="headerDate"></p>
+            <button type="button" class="date-nav-btn hidden" id="nextDayBtn" title="Next day">Next ▶</button>
+            <button type="button" class="date-nav-btn date-today-pill hidden" id="backToTodayBtn" title="Return to Today">Back to Today</button>
+          </div>
         </div>
       </div>
     </div>
@@ -2199,12 +2284,16 @@ html[data-theme='dark'] .toast {
         <div class="column-header">
           <div class="column-title-group">
             <span class="col-dot dot-today"></span>
-            <h2 class="column-title">Today</h2>
+            <h2 class="column-title" id="todayColTitle">Today</h2>
           </div>
           <span class="column-count" id="count-today">0</span>
         </div>
+        <div class="today-history-banner hidden no-print" id="todayHistoryBanner">
+          <span id="todayHistoryLabel">Yesterday</span>
+          <button type="button" class="history-banner-btn" id="bannerTodayBtn">Back to Today</button>
+        </div>
         <div class="column-body" data-col="today" id="col-today"></div>
-        <button type="button" class="column-add-btn no-print" data-col="today">+ Add task</button>
+        <button type="button" class="column-add-btn no-print" id="todayAddBtn" data-col="today">+ Add task</button>
       </section>
 
       <!-- Column: Done -->
@@ -2419,6 +2508,8 @@ html[data-theme='dark'] .toast {
     hasUserEdited: false,
     cleanedDemoV1: true,
     deletedIds: {},
+    todayHistory: {},
+    lastActiveDate: '',
     updatedAt: 0,
   };
 
@@ -2432,6 +2523,7 @@ html[data-theme='dark'] .toast {
   let quickAddImportant = false;
   let quickAddTag = 'study';
   let lastRenderedDay = '';
+  let viewingDate = null; // null = live Today; 'YYYY-MM-DD' = viewing past Today history
   let syncPushTimer = null;
   let syncPollTimer = null;
   let syncInFlight = false;
@@ -2457,6 +2549,14 @@ html[data-theme='dark'] .toast {
 
   const els = {
     headerDate: $('#headerDate'),
+    prevDayBtn: $('#prevDayBtn'),
+    nextDayBtn: $('#nextDayBtn'),
+    backToTodayBtn: $('#backToTodayBtn'),
+    todayColTitle: $('#todayColTitle'),
+    todayHistoryBanner: $('#todayHistoryBanner'),
+    todayHistoryLabel: $('#todayHistoryLabel'),
+    bannerTodayBtn: $('#bannerTodayBtn'),
+    todayAddBtn: $('#todayAddBtn'),
     printMeta: $('#printMeta'),
     themeToggleBtn: $('#themeToggleBtn'),
     themeIcon: $('#themeIcon'),
@@ -2562,21 +2662,86 @@ html[data-theme='dark'] .toast {
     return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
   }
 
-  function updateDateLabels() {
-    const now = new Date();
-    const pretty = now.toLocaleDateString(undefined, {
+  function shiftISODate(iso, deltaDays) {
+    const [y, m, d] = iso.split('-').map(Number);
+    const dt = new Date(y, m - 1, d);
+    dt.setDate(dt.getDate() + deltaDays);
+    return `${dt.getFullYear()}-${String(dt.getMonth() + 1).padStart(2, '0')}-${String(dt.getDate()).padStart(2, '0')}`;
+  }
+
+  function formatPrettyDate(iso) {
+    const [y, m, d] = iso.split('-').map(Number);
+    const dt = new Date(y, m - 1, d);
+    return dt.toLocaleDateString(undefined, {
       weekday: 'short',
       month: 'short',
       day: 'numeric',
     });
-    els.headerDate.textContent = `${pretty} • Daily Board`;
-    const todayCount = state.tasks.filter((t) => t.column === 'today').length;
+  }
+
+  function updateDateLabels() {
+    const today = todayISO();
+    const isPast = Boolean(viewingDate && viewingDate < today);
+    const displayIso = isPast ? viewingDate : today;
+    const pretty = formatPrettyDate(displayIso);
+    const yesterday = shiftISODate(today, -1);
+
+    if (isPast) {
+      const rel = viewingDate === yesterday ? 'Yesterday' : 'Past';
+      els.headerDate.textContent = `${rel} • ${pretty}`;
+    } else {
+      els.headerDate.textContent = `${pretty} • Daily Board`;
+    }
+
+    if (els.nextDayBtn) els.nextDayBtn.classList.toggle('hidden', !isPast);
+    if (els.backToTodayBtn) els.backToTodayBtn.classList.toggle('hidden', !isPast);
+
+    const todayCount = isPast
+      ? (state.todayHistory[viewingDate] || []).length
+      : state.tasks.filter((t) => t.column === 'today').length;
     els.printMeta.textContent = `${pretty}  •  Today: ${todayCount}`;
   }
 
   // =======================================================
-  // Storage (Clean Slate, No Demo Tasks)
+  // Storage (Clean Slate, No Demo Tasks) + 12 AM Today Reset
   // =======================================================
+  function archiveTodayIfNewDay() {
+    const today = todayISO();
+    if (!state.lastActiveDate) {
+      state.lastActiveDate = today;
+      return false;
+    }
+    if (state.lastActiveDate === today) return false;
+
+    const prevDate = state.lastActiveDate;
+    const todayTasks = getColumnTasks('today', false).map((t) => ({ ...t }));
+    if (!state.todayHistory || typeof state.todayHistory !== 'object') {
+      state.todayHistory = {};
+    }
+    state.todayHistory[prevDate] = todayTasks;
+
+    // Keep last 60 days of Today history
+    const keys = Object.keys(state.todayHistory).sort().reverse();
+    if (keys.length > 60) {
+      keys.slice(60).forEach((k) => delete state.todayHistory[k]);
+    }
+
+    const now = Date.now();
+    state.tasks = state.tasks.filter((t) => {
+      if (t.column === 'today') {
+        state.deletedIds[t.id] = now;
+        if (focusTimer.taskId === t.id) stopFocusTimer();
+        if (activeDrawerTaskId === t.id) closeDrawer();
+        return false;
+      }
+      return true;
+    });
+
+    state.lastActiveDate = today;
+    viewingDate = null;
+    return true;
+  }
+
   function loadState() {
     try {
       const raw = localStorage.getItem(STORAGE_KEY);
@@ -2621,7 +2786,12 @@ html[data-theme='dark'] .toast {
           state.hasUserEdited = loadedTasks.length > 0 || Boolean(parsed.hasUserEdited);
           state.cleanedDemoV1 = true;
           state.deletedIds = deletedIds;
+          state.todayHistory = parsed.todayHistory && typeof parsed.todayHistory === 'object' ? parsed.todayHistory : {};
+          state.lastActiveDate = typeof parsed.lastActiveDate === 'string' && parsed.lastActiveDate ? parsed.lastActiveDate : todayISO();
           state.updatedAt = typeof parsed.updatedAt === 'number' ? parsed.updatedAt : 0;
+
+          if (!parsed.lastActiveDate) needsSave = true;
+          if (archiveTodayIfNewDay()) needsSave = true;
 
           if (needsSave) {
             saveState({ sync: Boolean(state.syncCode), markEdited: false });
@@ -2638,6 +2808,8 @@ html[data-theme='dark'] .toast {
     state.tasks = [];
     state.hasUserEdited = false;
     state.cleanedDemoV1 = true;
+    state.todayHistory = {};
+    state.lastActiveDate = todayISO();
     saveState({ sync: false, markEdited: false });
   }
 
@@ -2707,23 +2879,131 @@ html[data-theme='dark'] .toast {
     });
   }
 
+  function getFilteredList(list) {
+    const q = filters.search.trim().toLowerCase();
+    return list
+      .filter((t) => {
+        if (filters.tag !== 'all' && t.tag !== filters.tag) return false;
+        if (filters.starredOnly && !t.important) return false;
+        if (q) {
+          const hay = ((t.title || '') + ' ' + (t.notes || '')).toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      })
+      .sort((a, b) => {
+        if (Boolean(a.important) !== Boolean(b.important)) return a.important ? -1 : 1;
+        if ((a.order || 0) !== (b.order || 0)) return (a.order || 0) - (b.order || 0);
+        return (a.createdAt || 0) - (b.createdAt || 0);
+      });
+  }
+
+  function restoreHistoryTaskToToday(histTask) {
+    addTask({
+      title: histTask.title,
+      column: 'today',
+      tag: histTask.tag || 'personal',
+      important: Boolean(histTask.important),
+      notes: histTask.notes || '',
+      dueDate: histTask.dueDate || '',
+      stayOnHistory: true,
+    });
+    showToast('Added back to Today ☀️');
+  }
+
+  function createHistoryCardElement(task) {
+    const card = document.createElement('article');
+    card.className = 'task-card is-history';
+    if (task.important) card.classList.add('is-important');
+
+    const top = document.createElement('div');
+    top.className = 'card-top';
+
+    const title = document.createElement('p');
+    title.className = 'card-title';
+    title.textContent = task.title;
+
+    top.appendChild(title);
+    if (task.important) {
+      const star = document.createElement('span');
+      star.className = 'card-star-btn active';
+      star.textContent = '★';
+      top.appendChild(star);
+    }
+    card.appendChild(top);
+
+    if (task.notes && task.notes.trim()) {
+      const notes = document.createElement('p');
+      notes.className = 'card-notes-preview';
+      notes.textContent = task.notes.trim();
+      card.appendChild(notes);
+    }
+
+    const meta = document.createElement('div');
+    meta.className = 'card-meta';
+    const tagInfo = TAG_META[task.tag] || TAG_META.other;
+    const tagBadge = document.createElement('span');
+    tagBadge.className = `tag-badge ${tagInfo.className}`;
+    tagBadge.textContent = tagInfo.label;
+    meta.appendChild(tagBadge);
+    card.appendChild(meta);
+
+    const restoreRow = document.createElement('div');
+    restoreRow.className = 'card-focus-row';
+    const restoreBtn = document.createElement('button');
+    restoreBtn.type = 'button';
+    restoreBtn.className = 'btn-restore-today';
+    restoreBtn.textContent = '↩ Move to Today';
+    restoreBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      restoreHistoryTaskToToday(task);
+    });
+    restoreRow.appendChild(restoreBtn);
+    card.appendChild(restoreRow);
+
+    return card;
+  }
+
   // =======================================================
   // Rendering
   // =======================================================
   function renderBoard() {
     const cols = ['later', 'week', 'today', 'done'];
+    const today = todayISO();
+    const isPastToday = Boolean(viewingDate && viewingDate < today);
+    const yesterday = shiftISODate(today, -1);
     const totalDone = state.tasks.filter((t) => t.column === 'done').length;
 
     // Update Done badge
     els.doneCountBadge.textContent = totalDone;
     els.doneCountBadge.classList.toggle('hidden', totalDone === 0);
 
+    // Update Today history header / banner
+    if (els.todayColTitle) {
+      els.todayColTitle.textContent = isPastToday
+        ? (viewingDate === yesterday ? 'Yesterday' : formatPrettyDate(viewingDate))
+        : 'Today';
+    }
+    if (els.todayHistoryBanner) {
+      els.todayHistoryBanner.classList.toggle('hidden', !isPastToday);
+    }
+    if (els.todayHistoryLabel && isPastToday) {
+      els.todayHistoryLabel.textContent = `Today on ${formatPrettyDate(viewingDate)}`;
+    }
+    if (els.todayAddBtn) {
+      els.todayAddBtn.classList.toggle('hidden', isPastToday);
+    }
+
     // Update mobile tabs
     $$('.mobile-tab').forEach((tab) => {
       const col = tab.dataset.col;
       tab.classList.toggle('active', col === state.activeMobileCol);
       const countBadge = $(`#mobCount-${col}`);
-      countBadge.textContent = state.tasks.filter((t) => t.column === col).length;
+      if (col === 'today' && isPastToday) {
+        countBadge.textContent = (state.todayHistory[viewingDate] || []).length;
+      } else {
+        countBadge.textContent = state.tasks.filter((t) => t.column === col).length;
+      }
     });
 
     // Render each column
@@ -2732,10 +3012,30 @@ html[data-theme='dark'] .toast {
       colEl.classList.toggle('mobile-active', col === state.activeMobileCol);
 
       const countEl = $(`#count-${col}`);
-      countEl.textContent = state.tasks.filter((t) => t.column === col).length;
-
       const body = $(`#col-${col}`);
       body.innerHTML = '';
+
+      if (col === 'today' && isPastToday) {
+        const rawHist = state.todayHistory[viewingDate] || [];
+        countEl.textContent = rawHist.length;
+        const visibleHist = getFilteredList(rawHist);
+        if (visibleHist.length === 0) {
+          const empty = document.createElement('div');
+          empty.className = 'empty-state';
+          const isFiltered = filters.search || filters.tag !== 'all' || filters.starredOnly;
+          empty.innerHTML = isFiltered
+            ? `<span class="empty-state-emoji">🔍</span>No matching tasks`
+            : `<span class="empty-state-emoji">🕰️</span>Nothing saved for Today on<br>${formatPrettyDate(viewingDate)}`;
+          body.appendChild(empty);
+          return;
+        }
+        visibleHist.forEach((task) => {
+          body.appendChild(createHistoryCardElement(task));
+        });
+        return;
+      }
+
+      countEl.textContent = state.tasks.filter((t) => t.column === col).length;
 
       const visibleTasks = getColumnTasks(col, true);
       if (visibleTasks.length === 0) {
@@ -2884,9 +3184,13 @@ html[data-theme='dark'] .toast {
   // =======================================================
   // Task Mutations
   // =======================================================
-  function addTask({ title, column = 'today', tag = 'study', important = false, notes = '', dueDate = '' }) {
+  function addTask({ title, column = 'today', tag = 'study', important = false, notes = '', dueDate = '', stayOnHistory = false }) {
     const cleanTitle = title.trim();
     if (!cleanTitle) return null;
+
+    if (column === 'today' && !stayOnHistory) {
+      viewingDate = null;
+    }
 
     const existing = getColumnTasks(column, false);
     const maxOrder = existing.reduce((max, t) => Math.max(max, t.order), 0);
@@ -3068,7 +3372,6 @@ html[data-theme='dark'] .toast {
   let deletePromptTaskId = null;
 
   function showCardDeleteButton(cardEl, taskId) {
-    // Clear any previously open delete prompt
     $$('.card-hold-delete-bar').forEach((b) => b.remove());
     deletePromptTaskId = taskId;
 
@@ -3112,14 +3415,8 @@ html[data-theme='dark'] .toast {
     cardEl.addEventListener('contextmenu', (e) => e.preventDefault());
 
     const cleanupStart = () => {
-      if (prepTimer) {
-        clearTimeout(prepTimer);
-        prepTimer = null;
-      }
-      if (deleteTimer) {
-        clearTimeout(deleteTimer);
-        deleteTimer = null;
-      }
+      if (prepTimer) { clearTimeout(prepTimer); prepTimer = null; }
+      if (deleteTimer) { clearTimeout(deleteTimer); deleteTimer = null; }
       cardEl.classList.remove('is-holding');
       window.removeEventListener('pointermove', onPreMove);
       window.removeEventListener('pointerup', onPreUp);
@@ -3133,20 +3430,15 @@ html[data-theme='dark'] .toast {
 
     const onPreMove = (e) => {
       if (e.pointerId !== pointerId) return;
-      const dx = e.clientX - startX;
-      const dy = e.clientY - startY;
-      const dist = Math.hypot(dx, dy);
-
+      const dist = Math.hypot(e.clientX - startX, e.clientY - startY);
       if (e.pointerType === 'mouse') {
         if (dist > 6) {
           moved = true;
           startDragNow(e.clientX, e.clientY);
         }
-      } else {
-        if (dist > 12) {
-          moved = true;
-          cleanupStart();
-        }
+      } else if (dist > 12) {
+        moved = true;
+        cleanupStart();
       }
     };
 
@@ -3160,9 +3452,7 @@ html[data-theme='dark'] .toast {
       }
     };
 
-    const onPreCancel = () => {
-      cleanupStart();
-    };
+    const onPreCancel = () => cleanupStart();
 
     cardEl.addEventListener('pointerdown', (e) => {
       if (e.target.closest('button') && !e.target.closest('.card-grip')) return;
@@ -3180,12 +3470,10 @@ html[data-theme='dark'] .toast {
         return;
       }
 
-      // Show gentle visual hold feedback after 450ms
       prepTimer = setTimeout(() => {
         if (!moved) cardEl.classList.add('is-holding');
       }, 450);
 
-      // Reveal Delete Task button after holding > 2 seconds (2050ms)
       deleteTimer = setTimeout(() => {
         if (!moved) {
           holdTriggered = true;
@@ -3619,6 +3907,8 @@ html[data-theme='dark'] .toast {
       exportedAt: new Date().toISOString(),
       theme: state.theme,
       tasks: state.tasks,
+      todayHistory: state.todayHistory,
+      lastActiveDate: state.lastActiveDate,
     };
     const jsonStr = JSON.stringify(payload, null, 2);
     const filename = `lumi-board-backup-${todayISO()}.json`;
@@ -3660,6 +3950,9 @@ html[data-theme='dark'] .toast {
           updatedAt: Date.now(),
         }));
 
+        if (parsed.todayHistory && typeof parsed.todayHistory === 'object') {
+          state.todayHistory = parsed.todayHistory;
+        }
         if (parsed.theme === 'dark' || parsed.theme === 'light') {
           state.theme = parsed.theme;
           applyTheme();
@@ -3681,12 +3974,16 @@ html[data-theme='dark'] .toast {
   function startSyncPolling() {}
 
   // =======================================================
-  // Daily Date Rollover Check
+  // Daily Date Rollover & 12 AM Today Reset
   // =======================================================
   function checkDayRollover() {
     const currentDay = todayISO();
-    if (lastRenderedDay && currentDay !== lastRenderedDay) {
+    const archived = archiveTodayIfNewDay();
+    if (archived || (lastRenderedDay && currentDay !== lastRenderedDay)) {
       lastRenderedDay = currentDay;
+      if (archived) {
+        saveState({ sync: Boolean(state.syncCode), markEdited: false });
+      }
       renderBoard();
     } else {
       lastRenderedDay = currentDay;
